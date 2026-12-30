@@ -43,11 +43,12 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Malgun Gothic', sans-serif;
+      font-family: 'Malgun Gothic', system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 20px;
+      margin: 0;
       transition: background 0.3s, color 0.3s;
     }
 
@@ -80,6 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
     }
 
     .tab-link.active {
@@ -89,7 +91,6 @@
       opacity: 1;
     }
 
-    /* 유틸리티 버튼 공통 스타일 */
     .util-btn {
       padding: 0 15px;
       background: var(--card);
@@ -100,33 +101,18 @@
       font-weight: bold;
       transition: all 0.2s;
       width: 120px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-    .util-btn:hover {
-      background: var(--btn-bg);
-    }
-    
-    /* 위치 전환 버튼 강조 색상 */
-    .util-btn.swap-btn {
-      background: #8e24aa;
-      color: #fff;
-      border: none;
-    }
-    .util-btn.swap-btn:hover {
-      opacity: 0.9;
-    }
+    .util-btn:hover { background: var(--btn-bg); }
+    .util-btn.swap-btn { background: #8e24aa; color: #fff; border: none; }
+    .util-btn.swap-btn:hover { opacity: 0.9; }
 
-    .tab-panel {
-      display: none;
-      width: 100%;
-      justify-content: center;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel { display: none; width: 100%; justify-content: center; }
+    .tab-panel.active { display: flex; }
 
     /* --- 레이아웃 공통 (비욘드 & 분석) --- */
     .beyond-wrapper {
@@ -137,10 +123,7 @@
       max-width: 1100px;
       width: 100%;
     }
-
-    .beyond-wrapper.reverse {
-      flex-direction: row-reverse;
-    }
+    .beyond-wrapper.reverse { flex-direction: row-reverse; }
 
     .beyond-container {
       background-color: var(--card);
@@ -150,11 +133,7 @@
       border: 1px solid var(--border);
       width: 480px;
     }
-
-    #asset-tracker-container {
-      flex: 1.2;
-      min-width: 420px;
-    }
+    #asset-tracker-container { flex: 1.2; min-width: 420px; }
 
     .beyond-header {
       text-align: center;
@@ -163,474 +142,201 @@
       padding-bottom: 10px;
       position: relative;
     }
-
-    .action-btn-group {
-      position: absolute;
-      right: 0;
-      bottom: 8px;
-      display: flex;
-      gap: 6px;
-    }
-
+    .action-btn-group { position: absolute; right: 0; bottom: 8px; display: flex; gap: 6px; }
     .action-mini-btn {
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: bold;
-      transition: 0.15s;
+      background: var(--btn-bg); color: var(--text); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;
     }
-    .action-mini-btn:hover {
-      opacity: 0.8;
-    }
-    .action-mini-btn.convert-btn {
-      background: #1976d2;
-      color: #fff;
-      border: none;
-    }
+    .action-mini-btn.convert-btn { background: #1976d2; color: #fff; border: none; }
 
     .section-title {
-      font-size: 14px;
-      color: var(--accent);
-      font-weight: bold;
-      margin: 15px 0 10px 0;
-      border-left: 3px solid var(--accent);
-      padding-left: 8px;
+      font-size: 14px; color: var(--accent); font-weight: bold;
+      margin: 15px 0 10px 0; border-left: 3px solid var(--accent); padding-left: 8px;
     }
-
     .btn-selector {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 15px;
-      background: var(--ticket-bg);
-      padding: 10px;
-      border-radius: 8px;
+      display: flex; gap: 8px; justify-content: center; margin-bottom: 15px;
+      background: var(--ticket-bg); padding: 10px; border-radius: 8px;
     }
-
     .select-btn {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid var(--border);
-      background: var(--btn-bg);
-      color: var(--text);
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: bold;
-      text-align: center !important;
+      flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--btn-bg);
+      color: var(--text); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center !important;
     }
+    .select-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
 
-    .select-btn.active {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
-    }
-
-    /* --- 입력 필드 표 스타일 --- */
-    .grid-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 5px;
-    }
-    .grid-table th {
-      font-size: 12px;
-      color: var(--accent);
-      padding: 8px 4px;
-      border-bottom: 1px solid var(--border);
-    }
-    .grid-table td {
-      padding: 6px 2px;
-      text-align: center;
-    }
+    .grid-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; }
+    .grid-table th { font-size: 12px; color: var(--accent); padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .grid-table td { padding: 6px 2px; text-align: center; }
     .grid-table input {
-      width: 95px;
-      text-align: center; 
-      padding: 6px;
-      box-sizing: border-box;
-      background: var(--input-bg);
-      color: var(--input-text);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      width: 95px; text-align: center; padding: 6px; box-sizing: border-box;
+      background: var(--input-bg); color: var(--input-text); border: 1px solid var(--border); border-radius: 4px;
     }
-    .grid-table input[readonly] {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--point);
-      box-shadow: none;
-    }
+    .grid-table input[readonly] { color: var(--point); }
+    .grid-table input[readonly][id*="start"], .grid-table input[readonly][id*="cur"] { color: var(--input-text) !important; }
+    .row-lbl { font-size: 13px; font-weight: bold; text-align: left; padding-left: 10px !important; }
+    .expandable-row { cursor: pointer; }
+    .sub-panel-row { display: none; background: var(--sub-panel-bg); }
+    .sub-panel-row.open { display: table-row; }
+    .sub-table { width: 95%; margin: 5px auto; border: 1px dashed var(--border); border-radius: 6px; }
+    .sub-table td { padding: 4px; font-size: 11px; }
+    .sub-table input { width: 75px; padding: 4px; font-size: 12px; background: var(--bg); color: var(--input-text); border: 1px solid var(--border); }
 
-    .grid-table input[readonly].watch-fire-start,
-    .grid-table input[readonly].watch-fire-cur,
-    .grid-table input[readonly][id*="start"],
-    .grid-table input[readonly][id*="cur"] {
-      color: var(--input-text) !important;
+    .input-group { display: grid; grid-template-columns: 105px 1fr 40px; align-items: center; margin-bottom: 10px; gap: 10px; }
+    .input-group.simple { grid-template-columns: 90px 300px; gap: 10px; }
+    #beyond-pane input, #analysis-pane input, #gem-pane input {
+      background: var(--input-bg); border: 1px solid var(--border); color: var(--input-text);
+      padding: 8px; border-radius: 6px; font-size: 14px; outline: none;
     }
-
-    .row-lbl {
-      font-size: 13px;
-      font-weight: bold;
-      text-align: left;
-      padding-left: 10px !important;
-    }
-
-    .expandable-row {
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .expandable-row:hover {
-      background: var(--btn-bg);
-    }
-    .sub-panel-row {
-      display: none;
-      background: var(--sub-panel-bg);
-    }
-    .sub-panel-row.open {
-      display: table-row;
-    }
-    .sub-table {
-      width: 95%;
-      margin: 5px auto;
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-    }
-    .sub-table td {
-      padding: 4px;
-      font-size: 11px;
-    }
-    .sub-table input {
-      width: 75px;
-      padding: 4px;
-      font-size: 12px;
-      background: var(--bg);
-      color: var(--input-text);
-      border: 1px solid var(--border);
-    }
-
-    /* --- 입력 필드 공통 --- */
-    .input-group {
-      display: grid;
-      grid-template-columns: 105px 1fr 40px;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 10px;
-    }
-
-    .input-group.simple {
-      grid-template-columns: 90px 300px;
-      gap: 10px;
-    }
-
-    input {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--input-text);
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    /* 잠쩔 입력 UI */
-    .afk-panel { background:var(--ticket-bg); border:1px solid var(--border); border-radius:8px; padding:15px; margin-top:12px; }
-    .afk-mode-fields { display:flex; flex-direction:column; gap:0; }
-    .afk-section { border:0; border-radius:0; padding:0; background:transparent; }
-    .afk-section + .afk-section { border-top:1px solid var(--border); margin-top:14px; padding-top:14px; }
-    .afk-section-title { font-size:14px; font-weight:700; margin-bottom:10px; color:var(--text); }
-    .dungeon-select { display:block; width:100%; min-height:38px; box-sizing:border-box; background:var(--input-bg); border:1px solid var(--border); color:var(--input-text); padding:8px 10px; border-radius:6px; font-size:14px; outline:none; }
-    .dungeon-select:focus { border-color:var(--accent); }
-    .afk-participant-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .afk-participant-grid > div { min-width:0; display:flex; flex-direction:column; gap:6px; }
-    .afk-participant-grid label, .afk-section > label { font-size:12px; color:var(--text); opacity:.8; }
-    .afk-participant-grid input { width:100%; min-width:0; box-sizing:border-box; }
-    .afk-section > .dungeon-select { margin-bottom:0; }
-    .afk-custom-row { margin:10px 0 0 !important; }
-    .afk-custom-row input { width:100%; box-sizing:border-box; }
-    @media (max-width:420px) { .afk-panel { padding:12px; } .afk-participant-grid { gap:8px; } }
-
-    /* 연동된 입력창 스타일 강조 (연동) */
-    .linked-input {
-      color: var(--point) !important;
-      font-weight: bold;
-    }
-
-    #fire-calc-area input {
-      text-align: right;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-    }
+    .linked-input { color: var(--point) !important; font-weight: bold; }
+    #fire-calc-area input { text-align: right; }
 
     .ticket-area {
-      display: grid;
-      grid-template-columns: repeat(2, 188px);
-      gap: 12px;
-      background: var(--ticket-bg);
-      padding: 15px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      justify-content: center;
+      display: grid; grid-template-columns: repeat(2, 188px); gap: 12px;
+      background: var(--ticket-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border); justify-content: center;
     }
+    .ticket-area input { width: 100%; height: 34px; box-sizing: border-box; text-align: center !important; padding: 0; }
 
-    .ticket-area input {
-      width: 100%;
-      height: 34px;
-      box-sizing: border-box;
-      text-align: center !important;
-      padding: 0;
-    }
+    .afk-panel { background: var(--ticket-bg); border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-top: 12px; }
+    .afk-mode-fields { display: flex; flex-direction: column; gap: 0; }
+    .afk-section + .afk-section { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
+    .afk-section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .dungeon-select { width: 100%; min-height: 38px; background: var(--input-bg); border: 1px solid var(--border); color: var(--input-text); padding: 8px 10px; border-radius: 6px; }
+    .afk-participant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .afk-participant-grid > div { display: flex; flex-direction: column; gap: 6px; }
+    .afk-custom-row { margin: 10px 0 0 !important; }
 
-    /* --- 결과 및 게이지 --- */
-    .result-box {
-      margin-top: 20px;
-      background: var(--bg);
-      padding: 15px;
-      border-radius: 8px;
-      border-left: 5px solid var(--accent);
-    }
-
-    .result-item {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    .progress-container {
-      background: var(--btn-bg);
-      height: 10px;
-      border-radius: 5px;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    #progress-bar {
-      background: linear-gradient(90deg, var(--accent), #ffa000);
-      height: 100%;
-      width: 0%;
-      transition: 0.5s;
-    }
-
+    .result-box { margin-top: 20px; background: var(--bg); padding: 15px; border-radius: 8px; border-left: 5px solid var(--accent); }
+    .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .progress-container { background: var(--btn-bg); height: 10px; border-radius: 5px; margin-top: 10px; overflow: hidden; }
+    #progress-bar { background: linear-gradient(90deg, var(--accent), #ffa000); height: 100%; width: 0%; transition: 0.5s; }
     .template-output {
-      background: var(--input-bg);
-      color: var(--accent);
-      padding: 15px;
-      border-radius: 8px;
-      font-family: 'Consolas', monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin-top: 15px;
-      border: 1px solid var(--border);
-      min-height: 60px;
+      background: var(--input-bg); color: var(--accent); padding: 15px; border-radius: 8px;
+      font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; margin-top: 15px;
+      border: 1px solid var(--border); min-height: 60px;
     }
-
     .btn-main {
-      width: 100%;
-      margin-top: 10px;
-      background: var(--accent);
-      border: none;
-      padding: 14px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      color: #000;
-      font-size: 16px;
+      width: 100%; margin-top: 10px; background: var(--accent); border: none; padding: 14px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; color: #000; font-size: 16px;
     }
 
-    /* --- 효율 분석 탭 스타일 --- */
-    .analysis-container {
-      background: var(--card);
-      padding: 25px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      width: 550px; 
-      box-shadow: 0 10px 30px var(--box-shadow);
-    }
-
-    .align-right {
-      text-align: right;
-    }
-
-    .result-area {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .comp-box.best-gold.best-time {
-      border-color: var(--success);
-      background: rgba(0, 230, 118, 0.08);
-    }
-
-    .comp-box .desc-text {
-      overflow-wrap: anywhere;
-    }
-
-    .comp-box {
-      background: var(--ticket-bg);
-      padding: 15px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      position: relative;
-      transition: 0.3s;
-    }
-
+    .analysis-container { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); width: 550px; box-shadow: 0 10px 30px var(--box-shadow); }
+    .align-right { text-align: right; }
+    .result-area { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .comp-box { background: var(--ticket-bg); padding: 15px; border-radius: 12px; border: 2px solid var(--border); position: relative; }
     .comp-box.best-gold { border-color: var(--success); background: rgba(0, 230, 118, 0.05); }
     .comp-box.best-time { border-color: var(--blue); background: rgba(79, 195, 247, 0.05); }
-
-    .badge { position: absolute; top: -10px; right: 10px; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; color: #000; z-index: 10; display: none; }
+    .badge { position: absolute; top: -10px; right: 10px; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; color: #000; display: none; }
     .badge.gold { background: var(--success); }
     .badge.time { background: var(--blue); }
-
-    .comp-title { font-size: 12px; color: var(--text); opacity: 0.7; margin-bottom: 8px; }
-    .price-text { font-size: 17px; font-weight: bold; color: var(--text); margin-bottom: 4px; }
+    .comp-title { font-size: 12px; opacity: 0.7; margin-bottom: 8px; }
+    .price-text { font-size: 17px; font-weight: bold; margin-bottom: 4px; }
     .ember-text { font-size: 13px; color: #ffa726; font-weight: bold; }
-    .desc-text { font-size: 11px; color: var(--text); opacity: 0.5; margin-top: 8px; line-height: 1.4; }
+    .desc-text { font-size: 11px; opacity: 0.5; margin-top: 8px; }
 
-    /* --- 보석 매입 스타일 --- */
-    .gem-container {
-      background: var(--card);
-      padding: 25px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      width: 680px;
-      box-shadow: 0 10px 30px var(--box-shadow);
-    }
+    .gem-container { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); width: 680px; box-shadow: 0 10px 30px var(--box-shadow); }
+    .gem-header { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+    .config-area { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .config-area input { width: 80px; text-align: right; font-weight: bold; }
+    .card-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .card-table th { color: var(--accent); border-bottom: 1px solid var(--border); padding: 10px 5px; }
+    .card-table td { padding: 8px 2px; border-bottom: 1px solid var(--border); text-align: center; }
+    .input-cell input { width: 50px; background: var(--btn-bg); text-align: center; }
+    .row-total { font-weight: bold; color: var(--accent); }
+    .summary-area { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .result-footer { background: var(--bg); padding: 15px; border-radius: 8px; }
+    .border-accent { border-left: 5px solid var(--accent); }
+    .border-point { border-left: 5px solid var(--point); }
+    .total-row { display: flex; justify-content: space-between; align-items: center; }
+    .total-label, .total-value { font-weight: bold; }
+    .total-value { font-size: 18px; }
 
-    .gem-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      gap: 20px;
-      margin-bottom: 15px;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 10px;
-      padding-right: 10px;
+    /* --- ✨ 경험치 계산기 v1 + 누적 차액 이식 (스코프 격리) --- */
+    #exp-pane .exp-app { width: min(1040px, 100%); }
+    #exp-pane .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    #exp-pane .exp-eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    #exp-pane h1 { font-size: clamp(22px, 3.5vw, 30px); margin: 0; letter-spacing: -.03em; color: var(--accent); }
+    #exp-pane .exp-subtitle { margin: 6px 0 0; opacity: .75; font-size: 13px; }
+    #exp-pane .exp-sub-btn, #exp-pane .exp-tab-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-
-    .config-area {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 2px;
-      margin-left: auto;
+    #exp-pane .exp-tabs {
+      display: flex; gap: 8px; padding: 6px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px;
     }
-
-    .config-area label {
-      font-size: 12px;
-      font-weight: bold;
-      color: var(--text);
-      opacity: 0.7;
+    #exp-pane .exp-tab-btn { flex: 1; background: transparent; border-color: transparent; opacity: .7; padding: 11px 10px; font-size: 13px; }
+    #exp-pane .exp-tab-btn.active { background: var(--accent); color: #000; opacity: 1; }
+    #exp-pane .exp-panel { display: none; }
+    #exp-pane .exp-panel.active { display: block; }
+    #exp-pane .exp-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 10px 30px var(--box-shadow); margin-bottom: 14px;
     }
-
-    .config-area input {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--input-text);
-      padding: 3px 8px;
-      border-radius: 4px;
-      text-align: right;
-      width: 80px;
-      outline: none;
-      font-weight: bold;
-      font-size: 13px;
+    #exp-pane h2 { font-size: 17px; margin: 0; }
+    #exp-pane .exp-desc { opacity: .7; font-size: 12px; margin: 5px 0 0; line-height: 1.55; }
+    #exp-pane .exp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    #exp-pane .exp-entry-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #exp-pane label { display: block; font-size: 12px; opacity: .8; font-weight: 700; margin-bottom: 6px; }
+    #exp-pane .optional-label { opacity: .65; font-weight: 600; margin-left: 4px; }
+    #exp-pane input, #exp-pane select {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--input-bg); color: var(--input-text); padding: 11px 12px; min-height: 44px; box-sizing: border-box;
     }
-
-    .card-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
+    #exp-pane .exp-note { font-size: 11px; opacity: .65; margin-top: 6px; line-height: 1.5; }
+    #exp-pane .exp-delta-panel {
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px;
+      margin-top: 16px; padding: 16px; border: 1px solid var(--point); border-radius: 14px;
+      background: rgba(0, 230, 118, 0.06);
     }
-
-    .card-table th {
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 5px;
-      text-align: center;
+    #exp-pane .exp-delta-panel.negative {
+      border-color: #ffab40; background: rgba(255, 171, 64, 0.09);
     }
-
-    .card-table td {
-      padding: 8px 2px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+    #exp-pane .exp-delta-label { font-size: 11px; opacity: .75; font-weight: 800; }
+    #exp-pane .exp-delta-main strong { display: block; margin-top: 6px; color: var(--point); font-size: clamp(20px, 2.8vw, 28px); font-weight: 900; overflow-wrap: anywhere; }
+    #exp-pane .exp-delta-panel.negative .exp-delta-main strong { color: #ffab40; }
+    #exp-pane .exp-delta-side strong { display: block; margin-top: 6px; font-size: clamp(17px, 2.3vw, 22px); font-weight: 850; overflow-wrap: anywhere; }
+    #exp-pane .exp-delta-panel small { display: block; margin-top: 5px; opacity: .75; font-size: 11px; line-height: 1.45; }
+    #exp-pane .exp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    #exp-pane .exp-sub-btn.soft { background: var(--btn-bg); }
+    #exp-pane .exp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    #exp-pane .exp-stat { border: 1px solid var(--border); background: var(--ticket-bg); border-radius: 12px; padding: 13px; }
+    #exp-pane .exp-stat .label { font-size: 11px; opacity: .7; font-weight: 700; }
+    #exp-pane .exp-stat .value { font-size: clamp(16px, 2.2vw, 22px); font-weight: 800; margin-top: 6px; overflow-wrap: anywhere; }
+    #exp-pane .exp-stat .subvalue { font-size: 11px; opacity: .7; margin-top: 4px; }
+    #exp-pane .exp-stat.highlight { border-color: var(--point); }
+    #exp-pane .exp-stat.highlight .value { color: var(--point); }
+    #exp-pane .exp-progress-wrap { margin-top: 15px; }
+    #exp-pane .exp-progress-title { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 7px; }
+    #exp-pane .exp-track { height: 10px; border-radius: 999px; background: var(--btn-bg); overflow: hidden; }
+    #exp-pane .exp-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--blue)); transition: width .2s; }
+    #exp-pane .exp-status { padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--ticket-bg); font-size: 12px; margin-top: 14px; }
+    #exp-pane .exp-status.good { color: var(--point); border-color: var(--point); }
+    #exp-pane .exp-formula {
+      padding: 12px 14px; border-radius: 10px; background: var(--ticket-bg);
+      border: 1px solid var(--border); font-size: 12px; line-height: 1.65; margin-top: 14px;
     }
-
-    .row-name {
-      font-weight: bold;
-      color: var(--text);
-      opacity: 0.7;
-      width: 70px;
-      text-align: center !important;
-    }
-
-    .input-cell input {
-      width: 50px;
-      background: var(--btn-bg);
-      border: 1px solid var(--border);
-      color: var(--input-text);
-      padding: 5px;
-      border-radius: 4px;
-      text-align: center;
-      outline: none;
-    }
-
-    .row-total {
-      text-align: center !important;
-      font-weight: bold;
-      color: var(--accent);
-      width: 130px;
-    }
-
-    .summary-area {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .result-footer {
-      background: var(--bg);
-      padding: 15px;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .border-accent {
-      border-left: 5px solid var(--accent);
-    }
-
-    .border-point {
-      border-left: 5px solid var(--point);
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .total-label {
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .total-value {
-      font-size: 18px;
-      font-weight: bold;
-    }
+    #exp-pane .exp-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    #exp-pane .exp-result-item { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--ticket-bg); }
+    #exp-pane .exp-result-item .rlabel { font-size: 11px; opacity: .7; font-weight: 700; }
+    #exp-pane .exp-result-item .rvalue { font-size: clamp(17px, 2.6vw, 22px); font-weight: 800; margin-top: 6px; overflow-wrap: anywhere; }
+    #exp-pane .exp-result-item.total { grid-column: 1 / -1; border-color: var(--point); }
+    #exp-pane .exp-result-item.total .rvalue { color: var(--point); }
+    #exp-pane .exp-table-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 12px; max-height: 440px; margin-top: 10px; }
+    #exp-pane table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12px; }
+    #exp-pane th, #exp-pane td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    #exp-pane th { position: sticky; top: 0; background: var(--card); opacity: .9; }
+    #exp-pane td:first-child, #exp-pane th:first-child { text-align: center; }
+    #exp-pane tr.current { background: rgba(255, 202, 40, .12); }
+    #exp-pane tr.target { box-shadow: inset 3px 0 var(--point); }
+    #exp-pane .exp-tag { display: inline-block; margin-left: 5px; padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 800; background: var(--accent); color: #000; }
+    #exp-pane .exp-tag.goal { background: var(--point); }
+    #exp-pane details > summary { cursor: pointer; font-weight: 800; font-size: 13px; }
+    #exp-pane .exp-footer { display: flex; justify-content: space-between; font-size: 11px; opacity: .7; margin-top: 6px; }
 
     input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    @media (max-width: 700px) {
+      .header-wrapper, .beyond-wrapper { flex-direction: column; }
+      #exp-pane .exp-fields, #exp-pane .exp-entry-fields, #exp-pane .exp-stats, #exp-pane .exp-result-grid, #exp-pane .exp-delta-panel { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -642,6 +348,7 @@
       <div class="tab-link active" onclick="showTab('beyond-pane', this)">🔥던전 관련</div>
       <div class="tab-link" onclick="showTab('analysis-pane', this)">📊 겁화 효율</div>
       <div class="tab-link" onclick="showTab('gem-pane', this)">💎 보석 계산</div>
+      <div class="tab-link" onclick="showTab('exp-pane', this)">✨ 경험치 계산</div>
     </div>
     <button class="util-btn swap-btn" id="layout-swap-btn" onclick="toggleLayoutDirection()" title="두 박스의 좌우 위치를 바꿉니다.">⇄ 위치 전환</button>
     <button class="util-btn" id="theme-btn" onclick="toggleTheme()">☀️ 라이트 모드</button>
@@ -649,16 +356,14 @@
 
   <div id="beyond-pane" class="tab-panel active">
     <div class="beyond-wrapper" id="beyond-wrapper-layout">
-
       <div class="beyond-container" id="asset-tracker-container">
         <div class="beyond-header">
           <h2 style="color:var(--accent); margin:0; font-size:22px;">던전 아이템</h2>
           <div class="action-btn-group">
-            <button class="action-mini-btn convert-btn" onclick="convertCurrentToStart()" title="현재 개수들을 시작 개수 칸으로 넘깁니다.">🔄 전환</button>
+            <button class="action-mini-btn convert-btn" onclick="convertCurrentToStart()">🔄 전환</button>
             <button class="action-mini-btn" onclick="resetDungeonTracker()">초기화</button>
           </div>
         </div>
-
         <div class="section-title">자산 입력</div>
         <table class="grid-table">
           <thead>
@@ -680,19 +385,19 @@
         <div class="section-title">티켓 및 판수 계산</div>
         <div class="ticket-area">
           <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-            <div style="font-size:12px; color:var(--text); opacity:0.6;">시작 티켓</div>
+            <div style="font-size:12px; opacity:0.6;">시작 티켓</div>
             <input type="text" inputmode="numeric" data-comma="true" id="t-start" class="watch-beyond auto-clear-zero" value="0">
           </div>
           <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-            <div style="font-size:12px; color:var(--text); opacity:0.6;">획득 티켓</div>
+            <div style="font-size:12px; opacity:0.6;">획득 티켓</div>
             <input type="text" inputmode="numeric" data-comma="true" id="t-drop" class="watch-beyond auto-clear-zero" value="0">
           </div>
           <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-            <div style="font-size:12px; color:var(--text); opacity:0.6;">종료 티켓</div>
+            <div style="font-size:12px; opacity:0.6;">종료 티켓</div>
             <input type="text" inputmode="numeric" data-comma="true" id="t-end" class="watch-beyond auto-clear-zero" value="0">
           </div>
           <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-            <div style="font-size:12px; color:var(--text); opacity:0.6;">계산된 판수</div>
+            <div style="font-size:12px; opacity:0.6;">계산된 판수</div>
             <input type="text" id="t-result" value="0" readonly style="color:var(--accent); font-weight:bold;">
           </div>
         </div>
@@ -705,91 +410,87 @@
         </div>
 
         <div class="afk-panel">
-        <div id="normal-fields" class="afk-mode-fields">
-          <div class="afk-section">
-            <div class="afk-section-title">던전</div>
-            <select id="dungeon-name" class="watch-beyond dungeon-select">
-              <option value="비욘드">비욘드</option><option value="네메">네메</option><option value="빅비" selected>빅비</option><option value="custom">직접입력</option>
-            </select>
-            <div class="input-group simple afk-custom-row" id="normal-dungeon-custom-row" style="display:none;">
-              <label>던전 이름</label>
-              <input type="text" id="normal-dungeon-custom" class="watch-beyond" value="" maxlength="30">
+          <div id="normal-fields" class="afk-mode-fields">
+            <div class="afk-section">
+              <div class="afk-section-title">던전</div>
+              <select id="dungeon-name" class="watch-beyond dungeon-select">
+                <option value="비욘드">비욘드</option><option value="네메">네메</option><option value="빅비" selected>빅비</option><option value="custom">직접입력</option>
+              </select>
+              <div class="input-group simple afk-custom-row" id="normal-dungeon-custom-row" style="display:none;">
+                <label>던전 이름</label><input type="text" id="normal-dungeon-custom" class="watch-beyond" maxlength="30">
+              </div>
+            </div>
+            <div class="afk-section">
+              <div class="afk-section-title">기사 / 승객</div>
+              <div class="afk-participant-grid">
+                <div><label for="seller">기사</label><input type="text" id="seller" class="watch-beyond" value="타이니"></div>
+                <div><label for="buyers">승객</label><input type="text" id="buyers" class="watch-beyond" value="1, 2, 3"></div>
+              </div>
+            </div>
+            <div class="afk-section">
+              <div class="afk-section-title">이용 조건</div>
+              <div class="afk-participant-grid">
+                <div><label for="n-price">금액 (판당)</label><input type="text" inputmode="numeric" data-comma="true" id="n-price" class="watch-beyond auto-clear-zero" value="10"></div>
+                <div><label for="n-count">판수</label><input type="text" inputmode="numeric" data-comma="true" id="n-count" class="watch-beyond auto-clear-zero" value="0"></div>
+              </div>
             </div>
           </div>
-          <div class="afk-section">
-            <div class="afk-section-title">기사 / 승객</div>
-            <div class="afk-participant-grid">
-              <div><label for="seller">기사</label><input type="text" id="seller" class="watch-beyond" value="타이니"></div>
-              <div><label for="buyers">승객</label><input type="text" id="buyers" class="watch-beyond" value="1, 2, 3"></div>
-            </div>
-          </div>
-          <div class="afk-section">
-            <div class="afk-section-title">이용 조건</div>
-            <div class="afk-participant-grid">
-              <div><label for="n-price">금액 (판당)</label><input type="text" inputmode="numeric" data-comma="true" id="n-price" class="watch-beyond auto-clear-zero" value="10"></div>
-              <div><label for="n-count">판수</label><input type="text" inputmode="numeric" data-comma="true" id="n-count" class="watch-beyond auto-clear-zero" value="0"></div>
-            </div>
-          </div>
-        </div>
 
-        <div id="exp-fields" class="afk-mode-fields" style="display:none;">
-          <div class="afk-section">
-            <div class="afk-section-title">던전</div>
-            <select id="exp-dungeon-name" class="watch-beyond dungeon-select">
-              <option value="비욘드">비욘드</option><option value="네메">네메</option><option value="빅비" selected>빅비</option><option value="custom">직접입력</option>
-            </select>
-            <div class="input-group simple afk-custom-row" id="exp-dungeon-custom-row" style="display:none;">
-              <label>던전 이름</label>
-              <input type="text" id="exp-dungeon-custom" class="watch-beyond" value="" maxlength="30">
+          <div id="exp-fields" class="afk-mode-fields" style="display:none;">
+            <div class="afk-section">
+              <div class="afk-section-title">던전</div>
+              <select id="exp-dungeon-name" class="watch-beyond dungeon-select">
+                <option value="비욘드">비욘드</option><option value="네메">네메</option><option value="빅비" selected>빅비</option><option value="custom">직접입력</option>
+              </select>
+              <div class="input-group simple afk-custom-row" id="exp-dungeon-custom-row" style="display:none;">
+                <label>던전 이름</label><input type="text" id="exp-dungeon-custom" class="watch-beyond" maxlength="30">
+              </div>
+            </div>
+            <div class="afk-section">
+              <div class="afk-section-title">기사 / 승객</div>
+              <div class="afk-participant-grid">
+                <div><label for="seller-exp">기사</label><input type="text" id="seller-exp" class="watch-beyond" value="타이니"></div>
+                <div><label for="buyers-exp">승객</label><input type="text" id="buyers-exp" class="watch-beyond" value="1, 2, 3"></div>
+              </div>
+            </div>
+            <div class="afk-section">
+              <div class="afk-section-title">이용 조건</div>
+              <label for="boost-preset">경험치 버프</label>
+              <select id="boost-preset" class="watch-beyond dungeon-select">
+                <option value="300">300%</option><option value="400">400%</option><option value="500">500%</option><option value="custom">직접 입력</option>
+              </select>
+              <div class="input-group simple afk-custom-row" id="custom-boost-row" style="display:none;">
+                <label>직접 입력 (%)</label><input type="text" inputmode="numeric" data-comma="true" id="custom-boost" class="watch-beyond auto-clear-zero" value="350">
+              </div>
+              <div class="afk-participant-grid afk-time-price">
+                <div><label for="p-time">시간</label><input type="number" id="p-time" class="watch-beyond auto-clear-zero" value="1" min="0" step="1"></div>
+                <div><label for="p-price">금액 (시간당)</label><input type="text" inputmode="numeric" data-comma="true" id="p-price" class="watch-beyond auto-clear-zero" value="3000"></div>
+              </div>
             </div>
           </div>
-          <div class="afk-section">
-            <div class="afk-section-title">기사 / 승객</div>
-            <div class="afk-participant-grid">
-              <div><label for="seller-exp">기사</label><input type="text" id="seller-exp" class="watch-beyond" value="타이니"></div>
-              <div><label for="buyers-exp">승객</label><input type="text" id="buyers-exp" class="watch-beyond" value="1, 2, 3"></div>
+
+          <div id="boss-fields" class="afk-mode-fields" style="display:none;">
+            <div class="afk-section">
+              <div class="afk-section-title">보스</div>
+              <select id="boss-name" class="watch-beyond dungeon-select">
+                <option value="주보 3종">주보 3종</option><option value="언노운">언노운</option><option value="하드 라키로스" selected>하드 라키로스</option><option value="custom">직접입력</option>
+              </select>
+              <div class="input-group simple afk-custom-row" id="boss-custom-row" style="display:none;">
+                <label>보스 이름</label><input type="text" id="boss-custom" class="watch-beyond" maxlength="40">
+              </div>
+            </div>
+            <div class="afk-section">
+              <div class="afk-section-title">기사 / 승객</div>
+              <div class="afk-participant-grid">
+                <div><label>기사</label><input type="text" id="seller-boss" class="watch-beyond" value="타이니"></div>
+                <div><label>승객</label><input type="text" id="buyers-boss" class="watch-beyond" value="1, 2, 3"></div>
+              </div>
+            </div>
+            <div class="afk-section">
+              <label for="boss-price">금액</label>
+              <input type="text" id="boss-price" class="watch-beyond" placeholder="예: 1억 또는 적줌 1장" style="width:100%; box-sizing:border-box;">
             </div>
           </div>
-          <div class="afk-section">
-            <div class="afk-section-title">이용 조건</div>
-            <label for="boost-preset">경험치 버프</label>
-            <select id="boost-preset" class="watch-beyond dungeon-select">
-              <option value="300">300%</option><option value="400">400%</option><option value="500">500%</option><option value="custom">직접 입력</option>
-            </select>
-            <div class="input-group simple afk-custom-row" id="custom-boost-row" style="display:none;">
-              <label>직접 입력 (%)</label>
-              <input type="text" inputmode="numeric" data-comma="true" id="custom-boost" class="watch-beyond auto-clear-zero" value="350">
-            </div>
-            <div class="afk-participant-grid afk-time-price">
-              <div><label for="p-time">시간</label><input type="number" id="p-time" class="watch-beyond auto-clear-zero" value="1" min="0" step="1"></div>
-              <div><label for="p-price">금액 (시간당)</label><input type="text" inputmode="numeric" data-comma="true" id="p-price" class="watch-beyond auto-clear-zero" value="3000"></div>
-            </div>
-          </div>
-        </div>
-        <div id="boss-fields" class="afk-mode-fields" style="display:none;">
-          <div class="afk-section">
-            <div class="afk-section-title">보스</div>
-            <select id="boss-name" class="watch-beyond dungeon-select">
-              <option value="주보 3종">주보 3종</option><option value="언노운">언노운</option><option value="하드 라키로스" selected>하드 라키로스</option><option value="custom">직접입력</option>
-            </select>
-            <div class="input-group simple afk-custom-row" id="boss-custom-row" style="display:none;">
-              <label>보스 이름</label>
-              <input type="text" id="boss-custom" class="watch-beyond" value="" maxlength="40">
-            </div>
-          </div>
-          <div class="afk-section">
-            <div class="afk-section-title">기사 / 승객</div>
-            <div class="afk-participant-grid">
-              <div><label>기사</label><input type="text" id="seller-boss" class="watch-beyond" value="타이니"></div>
-              <div><label>승객</label><input type="text" id="buyers-boss" class="watch-beyond" value="1, 2, 3"></div>
-            </div>
-          </div>
-          <div class="afk-section">
-            <div class="afk-section-title">이용 조건</div>
-            <label for="boss-price">금액</label>
-            <input type="text" id="boss-price" class="watch-beyond" value="" placeholder="예: 1억 또는 적줌 1장" style="width:100%; box-sizing:border-box;">
-          </div>
-        </div>
         </div>
         <div class="template-output" id="display"></div>
         <button class="btn-main" onclick="copyForm()">양식 복사하기</button>
@@ -799,254 +500,248 @@
 
   <div id="analysis-pane" class="tab-panel">
     <div class="beyond-wrapper" id="analysis-wrapper-layout">
-      
       <div class="beyond-container" id="fire-calc-area">
-        <div class="beyond-header">
-          <h2 style="color:var(--accent); margin:0; font-size:22px;">목표 겁화 & 화염 계산</h2>
-        </div>
-
+        <div class="beyond-header"><h2 style="color:var(--accent); margin:0; font-size:22px;">목표 겁화 & 화염 계산</h2></div>
         <div class="section-title">목표 겁화 설정</div>
         <div class="btn-selector" id="fire-goal-group">
           <button class="select-btn active" data-value="500" onclick="setFireGoal(500)">500개</button>
           <button class="select-btn" data-value="1000" onclick="setFireGoal(1000)">1000개</button>
         </div>
-
-        <div class="section-title">현재 자산 <span style="font-size:11px; font-weight:normal; color:var(--text); opacity:0.6;">(연동)</span></div>
-        <div class="input-group">
-          <label>보유 겁화</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="f-item" class="linked-input auto-clear-zero" value="0">
-          <span>개</span>
-        </div>
-        <div class="input-group">
-          <label>보유 불씨</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="f-ember" class="linked-input auto-clear-zero" value="0">
-          <span>개</span>
-        </div>
-        <div class="input-group">
-          <label>하급 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="f-price" class="linked-input auto-clear-zero" value="0">
-          <span>미파</span>
-        </div>
-
-        <div class="section-title">보유 중인 결정석 <span style="font-size:11px; font-weight:normal; color:var(--text); opacity:0.6;">(연동)</span></div>
+        <div class="section-title">현재 자산 (연동)</div>
+        <div class="input-group"><label>보유 겁화</label><input type="text" inputmode="numeric" data-comma="true" id="f-item" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
+        <div class="input-group"><label>보유 불씨</label><input type="text" inputmode="numeric" data-comma="true" id="f-ember" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
+        <div class="input-group"><label>하급 시세</label><input type="text" inputmode="numeric" data-comma="true" id="f-price" class="linked-input auto-clear-zero" value="0"><span>미파</span></div>
+        <div class="section-title">보유 중인 결정석 (연동)</div>
         <div class="input-group"><label>하급 결정석</label><input type="text" inputmode="numeric" data-comma="true" id="c1" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
         <div class="input-group"><label>중급 결정석</label><input type="text" inputmode="numeric" data-comma="true" id="c2" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
         <div class="input-group"><label>상급 결정석</label><input type="text" inputmode="numeric" data-comma="true" id="c3" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
         <div class="input-group"><label>특급 결정석</label><input type="text" inputmode="numeric" data-comma="true" id="c4" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
         <div class="input-group"><label>불멸 결정석</label><input type="text" inputmode="numeric" data-comma="true" id="c5" class="linked-input auto-clear-zero" value="0"><span>개</span></div>
-
         <div class="result-box">
-          <div class="result-item">
-            <span>✨ 예상 합계(결정석 포함):</span>
-            <span id="res-total" style="color:var(--accent); font-weight:bold;">0 / 500</span>
-          </div>
-          <div class="result-item">
-            <span>💰 부족분 구매 비용:</span>
-            <span id="res-gold" style="color:var(--success); font-weight:bold;">0 G</span>
-          </div>
+          <div class="result-item"><span>✨ 예상 합계(결정석 포함):</span><span id="res-total" style="color:var(--accent); font-weight:bold;">0 / 500</span></div>
+          <div class="result-item"><span>💰 부족분 구매 비용:</span><span id="res-gold" style="color:var(--success); font-weight:bold;">0 G</span></div>
           <hr style="border:0; border-top:1px dashed var(--border); margin:10px 0;">
-          <div class="result-item">
-            <span>💎 부족한 겁화:</span>
-            <span id="res-item-gap" style="color:#ff5252; font-weight:bold;">0 개</span>
-          </div>
-          <div class="result-item">
-            <span>🔥 부족한 불씨:</span>
-            <span id="res-gap" style="color:#ff5252; font-weight:bold;">0 개</span>
-          </div>
-          <div class="progress-container">
-            <div id="progress-bar"></div>
-          </div>
+          <div class="result-item"><span>💎 부족한 겁화:</span><span id="res-item-gap" style="color:#ff5252; font-weight:bold;">0 개</span></div>
+          <div class="result-item"><span>🔥 부족한 불씨:</span><span id="res-gap" style="color:#ff5252; font-weight:bold;">0 개</span></div>
+          <div class="progress-container"><div id="progress-bar"></div></div>
         </div>
       </div>
 
       <div class="analysis-container">
-        <div class="beyond-header">
-          <h2 style="color:var(--accent); margin:0; font-size:22px;">겁화 효율 분석</h2>
-        </div>
-
+        <div class="beyond-header"><h2 style="color:var(--accent); margin:0; font-size:22px;">겁화 효율 분석</h2></div>
         <div class="section-title">목표 설정</div>
         <div class="btn-selector">
           <button class="select-btn active analysis-goal-btn" onclick="setAnalysisGoal(500, this)">500개</button>
           <button class="select-btn analysis-goal-btn" onclick="setAnalysisGoal(1000, this)">1000개</button>
         </div>
-
-        <div class="section-title">자산 및 시세 정보</div>
-        <div style="display:flex; justify-content:flex-end; margin:4px 0 10px;">
-          <button type="button" class="action-mini-btn convert-btn" onclick="importExpectedFireToAnalysis()" title="전란의 겁화 계산에 표시된 예상 합계(결정석 포함)를 가져옵니다.">↙ 예상 합계 불러오기</button>
-        </div>
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>보유 겁화</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-cur-item" class="align-right auto-clear-zero" value="0">
-          <span>개</span>
-        </div>
-
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>하결 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-p-low" class="align-right auto-clear-zero" value="700000" step="50000">
-          <span>미파</span>
-        </div>
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>중결 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-p-mid" class="align-right auto-clear-zero" value="16000000" step="500000">
-          <span>미파</span>
-        </div>
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>상결 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-p-high" class="align-right auto-clear-zero" value="35000000" step="500000">
-          <span>미파</span>
-        </div>
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>특결 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-p-special" class="align-right auto-clear-zero" value="90000000" step="1000000">
-          <span>미파</span>
-        </div>
-        <div class="input-group" style="grid-template-columns: 200px 1fr 40px;">
-          <label>불멸 시세</label>
-          <input type="text" inputmode="numeric" data-comma="true" id="a-p-immortal" class="align-right auto-clear-zero" value="300000000" step="1000000">
-          <span>미파</span>
-        </div>
-
-        <div class="result-box" style="margin-bottom: 20px;">
-          <div class="result-item">
-            <span>부족한 겁화 수량:</span>
-            <b id="a-need-count" style="color:var(--accent)">0 개</b>
+        <div class="section-title" style="display:grid; grid-template-columns:190px 1fr 40px; align-items:center; gap:10px; margin:15px 0 10px 0;">
+          <span>자산 및 시세 정보</span>
+          <div style="display:flex; align-items:center;">
+            <button type="button" class="action-mini-btn convert-btn" style="white-space:nowrap;" onclick="importExpectedFireToAnalysis()">⬇ 예상 합계 불러오기</button>
           </div>
+          <span></span>
         </div>
-
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>보유 겁화</label><input type="text" inputmode="numeric" data-comma="true" id="a-cur-item" class="align-right auto-clear-zero" value="0"><span>개</span></div>
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>하결 시세</label><input type="text" inputmode="numeric" data-comma="true" id="a-p-low" class="align-right auto-clear-zero" value="700000" step="50000"><span>미파</span></div>
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>중결 시세</label><input type="text" inputmode="numeric" data-comma="true" id="a-p-mid" class="align-right auto-clear-zero" value="16000000" step="500000"><span>미파</span></div>
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>상결 시세</label><input type="text" inputmode="numeric" data-comma="true" id="a-p-high" class="align-right auto-clear-zero" value="35000000" step="500000"><span>미파</span></div>
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>특결 시세</label><input type="text" inputmode="numeric" data-comma="true" id="a-p-special" class="align-right auto-clear-zero" value="90000000" step="1000000"><span>미파</span></div>
+        <div class="input-group" style="grid-template-columns:200px 1fr 40px;"><label>불멸 시세</label><input type="text" inputmode="numeric" data-comma="true" id="a-p-immortal" class="align-right auto-clear-zero" value="300000000" step="1000000"><span>미파</span></div>
+        <div class="result-box" style="margin-bottom:20px;">
+          <div class="result-item"><span>부족한 겁화 수량:</span><b id="a-need-count" style="color:var(--accent)">0 개</b></div>
+        </div>
         <div class="result-area" id="analysis-results">
-          <div id="box-low" class="comp-box">
-            <div id="badge-low" class="badge gold"></div>
-            <div class="comp-title">하급 결정석</div>
-            <div id="low-price" class="price-text">0 G</div>
-            <div id="low-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div>
-            <div id="low-desc" class="desc-text">겁화 환산 0개</div>
-          </div>
-          <div id="box-mid" class="comp-box">
-            <div id="badge-mid" class="badge gold"></div>
-            <div class="comp-title">중급 결정석</div>
-            <div id="mid-price" class="price-text">0 G</div>
-            <div id="mid-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div>
-            <div id="mid-desc" class="desc-text">겁화 환산 0개</div>
-          </div>
-          <div id="box-high" class="comp-box">
-            <div id="badge-high" class="badge gold"></div>
-            <div class="comp-title">상급 결정석</div>
-            <div id="high-price" class="price-text">0 G</div>
-            <div id="high-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div>
-            <div id="high-desc" class="desc-text">겁화 환산 0개</div>
-          </div>
-          <div id="box-special" class="comp-box">
-            <div id="badge-special" class="badge gold"></div>
-            <div class="comp-title">특급 결정석</div>
-            <div id="special-price" class="price-text">0 G</div>
-            <div id="special-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div>
-            <div id="special-desc" class="desc-text">겁화 환산 0개</div>
-          </div>
-          <div id="box-immortal" class="comp-box">
-            <div id="badge-immortal" class="badge gold"></div>
-            <div class="comp-title">불멸 결정석</div>
-            <div id="immortal-price" class="price-text">0 G</div>
-            <div id="immortal-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div>
-            <div id="immortal-desc" class="desc-text">겁화 환산 0개</div>
-          </div>
+          <div id="box-low" class="comp-box"><div id="badge-low" class="badge gold"></div><div class="comp-title">하급 결정석</div><div id="low-price" class="price-text">0 G</div><div id="low-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div><div id="low-desc" class="desc-text">겁화 환산 0개</div></div>
+          <div id="box-mid" class="comp-box"><div id="badge-mid" class="badge gold"></div><div class="comp-title">중급 결정석</div><div id="mid-price" class="price-text">0 G</div><div id="mid-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div><div id="mid-desc" class="desc-text">겁화 환산 0개</div></div>
+          <div id="box-high" class="comp-box"><div id="badge-high" class="badge gold"></div><div class="comp-title">상급 결정석</div><div id="high-price" class="price-text">0 G</div><div id="high-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div><div id="high-desc" class="desc-text">겁화 환산 0개</div></div>
+          <div id="box-special" class="comp-box"><div id="badge-special" class="badge gold"></div><div class="comp-title">특급 결정석</div><div id="special-price" class="price-text">0 G</div><div id="special-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div><div id="special-desc" class="desc-text">겁화 환산 0개</div></div>
+          <div id="box-immortal" class="comp-box"><div id="badge-immortal" class="badge gold"></div><div class="comp-title">불멸 결정석</div><div id="immortal-price" class="price-text">0 G</div><div id="immortal-ember" class="ember-text">🪨 결정석 0개 / 🔥 불씨 0개</div><div id="immortal-desc" class="desc-text">겁화 환산 0개</div></div>
         </div>
       </div>
-
     </div>
   </div>
 
   <div id="gem-pane" class="tab-panel">
     <div class="gem-container">
       <div class="gem-header">
-        <h2 style="color:var(--accent); margin:0; font-size:20px; padding-left:5px;">💎 보석 계산</h2>
+        <h2 style="color:var(--accent); margin:0; font-size:20px;">💎 보석 계산</h2>
         <div class="config-area">
+          <button type="button" class="action-mini-btn" onclick="resetGemInputs()">개수 초기화</button>
           <label>💰 기준값 설정:</label>
           <input type="text" inputmode="numeric" data-comma="true" id="base-val" class="auto-clear-zero" value="20000" oninput="calcGem()" step="1000">
         </div>
       </div>
-
       <table class="card-table">
-        <thead>
-          <tr>
-            <th>분류</th>
-            <th>유니크</th>
-            <th>에픽</th>
-            <th>히어로</th>
-            <th>미쓰</th>
-            <th>레전드</th>
-            <th>제타</th>
-            <th>합계</th>
-          </tr>
-        </thead>
+        <thead><tr><th>분류</th><th>유니크</th><th>에픽</th><th>히어로</th><th>미쓰</th><th>레전드</th><th>제타</th><th>합계</th></tr></thead>
         <tbody id="gem-table-body"></tbody>
       </table>
-
       <div class="summary-area">
-        <div class="result-footer border-point">
-          <div class="total-row">
-            <span class="total-label" style="color:var(--point)">✨ 총 포인트 합계</span>
-            <span class="total-value" id="grand-point" style="color:var(--point)">0</span>
-          </div>
-        </div>
-        <div class="result-footer border-accent">
-          <div class="total-row">
-            <span class="total-label" style="color:var(--accent)">💰 총 금액</span>
-            <span class="total-value" id="grand-total" style="color:var(--accent)">0</span>
-          </div>
-        </div>
+        <div class="result-footer border-point"><div class="total-row"><span class="total-label" style="color:var(--point)">✨ 총 포인트 합계</span><span class="total-value" id="grand-point" style="color:var(--point)">0</span></div></div>
+        <div class="result-footer border-accent"><div class="total-row"><span class="total-label" style="color:var(--accent)">💰 총 금액</span><span class="total-value" id="grand-total" style="color:var(--accent)">0</span></div></div>
       </div>
     </div>
   </div>
 
-  <script>
-    /* --- 테마 전환 기능 --- */
+  <!-- ✨ 경험치 계산기 v1 + 누적 차액 패널 -->
+  <div id="exp-pane" class="tab-panel">
+    <div class="exp-app">
+      <header class="exp-header">
+        <div>
+          <div class="exp-eyebrow">TINY · EXP TOOL</div>
+          <h1>경험치 계산기</h1>
+          <p class="exp-subtitle">레벨업 목표와 시간당 획득 경험치를 한 곳에서 계산하세요.</p>
+        </div>
+      </header>
+
+      <nav class="exp-tabs" aria-label="경험치 계산기 메뉴">
+        <button class="exp-tab-btn active" data-tab="levelPanel" type="button">레벨업 계산기</button>
+        <button class="exp-tab-btn" data-tab="hourlyPanel" type="button">시간당 경험치 계산기</button>
+      </nav>
+
+      <section class="exp-panel active" id="levelPanel">
+        <div class="exp-card">
+          <h2>레벨업 목표 설정</h2>
+          <p class="exp-desc">획득 전·후 누적 경험치의 차액을 계산하고, 획득 후 누적값을 기준으로 레벨과 목표 잔여 경험치를 계산합니다.</p>
+          <div class="exp-fields exp-entry-fields">
+            <div><label for="targetLevel">목표 레벨</label><select id="targetLevel"></select></div>
+            <div>
+              <label for="currentTotalExp">현재 누적 경험치 <span class="optional-label">획득 전</span></label>
+              <input id="currentTotalExp" type="text" inputmode="numeric" autocomplete="off" placeholder="획득 전 누적 경험치">
+              <div class="exp-note">경험치를 얻기 전의 전체 누적 수치를 입력합니다.</div>
+            </div>
+            <div>
+              <label for="afterTotalExp">획득 후 누적 경험치</label>
+              <input id="afterTotalExp" type="text" inputmode="numeric" autocomplete="off" placeholder="획득 후 누적 경험치">
+              <div class="exp-note">입력하면 차액을 계산하고 이 값을 레벨 계산 기준으로 사용합니다. 비워두면 현재 누적값을 사용합니다.</div>
+            </div>
+          </div>
+
+          <div class="exp-delta-panel" id="expDeltaPanel" aria-live="polite">
+            <div class="exp-delta-main">
+              <span class="exp-delta-label">이번에 실제 획득한 경험치</span>
+              <strong id="expGainOut">-</strong>
+              <small id="expGainKorean">획득 전·후 누적 경험치를 모두 입력하세요.</small>
+            </div>
+            <div class="exp-delta-side">
+              <span class="exp-delta-label">누적 경험치 증가율</span>
+              <strong id="expGrowthOut">-</strong>
+              <small id="expBasisOut">획득 전 누적 경험치 대비</small>
+            </div>
+          </div>
+
+          <div class="exp-actions">
+            <button class="exp-sub-btn soft" id="copyAllResults" type="button">계산 결과 복사</button>
+            <button class="exp-sub-btn soft" id="loadLevelExample" type="button">예시 불러오기</button>
+            <button class="exp-sub-btn" id="clearLevelInput" type="button">입력 지우기</button>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <h2>계산 결과</h2>
+          <div class="exp-stats">
+            <div class="exp-stat"><div class="label">현재 레벨</div><div class="value" id="currentLevelOut">-</div><div class="subvalue" id="currentLevelRange">경험치 입력 대기</div></div>
+            <div class="exp-stat"><div class="label">목표 레벨</div><div class="value" id="targetLevelOut">170</div><div class="subvalue">목표 레벨 도달 기준</div></div>
+            <div class="exp-stat highlight"><div class="label">남은 경험치</div><div class="value" id="remainingExpOut">-</div><div class="subvalue" id="remainingExpKorean">누적 경험치 입력 필요</div></div>
+            <div class="exp-stat"><div class="label" id="nextLevelLabel">다음 레벨까지</div><div class="value" id="nextLevelExpOut">-</div><div class="subvalue" id="nextLevelName">현재 레벨 확인 후 표시</div></div>
+          </div>
+          <div class="exp-progress-wrap">
+            <div class="exp-progress-title"><span>목표 레벨까지 전체 진행률</span><strong id="overallPercent">-</strong></div>
+            <div class="exp-track"><div class="exp-bar" id="overallBar"></div></div>
+          </div>
+          <div class="exp-progress-wrap">
+            <div class="exp-progress-title"><span>현재 레벨 진행률</span><strong id="levelPercent">-</strong></div>
+            <div class="exp-track"><div class="exp-bar" id="levelBar" style="background:linear-gradient(90deg,#23a875,#70d7a9)"></div></div>
+          </div>
+          <div class="exp-status" id="levelStatus">현재 누적 경험치를 입력하면 자동으로 계산됩니다.</div>
+          <div class="exp-formula" id="estimateResults"><strong>목표 레벨 달성 예상 시간</strong><br>시간당 경험치를 입력하면 기사·승객 기준 예상 시간이 표시됩니다.</div>
+        </div>
+
+        <div class="exp-card">
+          <details>
+            <summary>레벨별 경험치 표 (120 ~ 170 레벨)</summary>
+            <div class="exp-table-scroll">
+              <table>
+                <thead><tr><th>레벨</th><th>시작 경험치</th><th>다음 레벨 기준</th><th>레벨업 필요 경험치</th></tr></thead>
+                <tbody id="levelTableBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="exp-panel" id="hourlyPanel">
+        <div class="exp-card">
+          <h2>시간당 경험치 계산</h2>
+          <p class="exp-desc">기사와 승객 정보를 한 번에 입력하고 두 결과를 비교합니다. 클리어 시간에는 30초가 자동으로 추가됩니다.</p>
+          <div class="exp-fields">
+            <div><label for="driverExp">기사 경험치 (1회 클리어 기준)</label><input id="driverExp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 31746000"></div>
+            <div><label for="clearTime">평균 클리어 시간 (초)</label><input id="clearTime" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 34"></div>
+            <div><label for="passengerExp">승객 경험치 (1회 클리어 기준)</label><input id="passengerExp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3663000"></div>
+          </div>
+          <div class="exp-formula"><strong>계산 공식</strong><br>기사: 기사 경험치 × 2<br>승객: 기사 경험치 + 승객 본인 경험치<br>1회 소요 시간: 평균 클리어 시간 + 고정 30초</div>
+          <div class="exp-actions">
+            <button class="exp-sub-btn soft" id="loadHourlyExample" type="button">예시 불러오기</button>
+            <button class="exp-sub-btn" id="clearHourlyInput" type="button">입력 지우기</button>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <h2>기사 · 승객 시간당 결과 비교</h2>
+          <div class="exp-result-grid">
+            <div class="exp-result-item"><div class="rlabel">1회 소요 시간</div><div class="rvalue" id="runTimeOut">-</div></div>
+            <div class="exp-result-item"><div class="rlabel">시간당 클리어 횟수</div><div class="rvalue" id="runsHourOut">-</div></div>
+            <div class="exp-result-item"><div class="rlabel">기사 1회 획득 경험치 (2배)</div><div class="rvalue" id="driverPerRunOut">-</div></div>
+            <div class="exp-result-item"><div class="rlabel">승객 1회 획득 경험치</div><div class="rvalue" id="passengerPerRunOut">-</div></div>
+            <div class="exp-result-item total"><div class="rlabel">기사 시간당 획득 경험치</div><div class="rvalue" id="driverHourlyOut">-</div><div id="driverHourlyKorean"></div></div>
+            <div class="exp-result-item total"><div class="rlabel">승객 시간당 획득 경험치</div><div class="rvalue" id="passengerHourlyOut">-</div><div id="passengerHourlyKorean"></div></div>
+          </div>
+          <div class="exp-status" id="hourlyStatus">기사 경험치, 승객 본인 경험치, 평균 클리어 시간을 입력하면 계산됩니다.</div>
+        </div>
+      </section>
+
+      <footer class="exp-footer">
+        <span id="expSaveStatus">이 기기에 자동 저장됩니다.</span>
+      </footer>
+    </div>
+  </div>
+
+<script>
+    /* --- 테마 & 탭 & 레이아웃 --- */
     function toggleTheme() {
       const doc = document.documentElement;
-      const currentTheme = doc.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-      
-      doc.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
-      updateThemeButton(nextTheme);
+      const next = doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      doc.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeButton(next);
     }
-
     function updateThemeButton(theme) {
-      const btn = document.getElementById('theme-btn');
-      if (theme === 'light') {
-        btn.innerText = '🌙 다크 모드';
-      } else {
-        btn.innerText = '☀️ 라이트 모드';
-      }
+      document.getElementById('theme-btn').innerText = theme === 'light' ? '🌙 다크 모드' : '☀️ 라이트 모드';
     }
-
     const savedTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeButton(savedTheme);
 
-    /* --- 공통 기능: 탭 전환 --- */
     function showTab(paneId, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-link').forEach(b => b.classList.remove('active'));
       document.getElementById(paneId).classList.add('active');
       btn.classList.add('active');
-      
-      if (paneId === 'analysis-pane') {
-        syncToAnalysis();
-      }
-    }
 
-    /* --- 레이아웃 좌우 전환 기능 --- */
+      const swapBtn = document.getElementById('layout-swap-btn');
+      if (swapBtn) {
+        swapBtn.style.display = (paneId === 'gem-pane' || paneId === 'exp-pane') ? 'none' : 'flex';
+      }
+      if (paneId === 'analysis-pane') syncToAnalysis();
+    }
     function toggleLayoutDirection() {
-      const wrapper1 = document.getElementById('beyond-wrapper-layout');
-      const wrapper2 = document.getElementById('analysis-wrapper-layout');
-      
-      const isReverse = wrapper1.classList.toggle('reverse');
-      if (wrapper2) wrapper2.classList.toggle('reverse', isReverse);
-      
+      const w1 = document.getElementById('beyond-wrapper-layout');
+      const w2 = document.getElementById('analysis-wrapper-layout');
+      const isReverse = w1.classList.toggle('reverse');
+      if (w2) w2.classList.toggle('reverse', isReverse);
       localStorage.setItem('dual_save_layout_reverse', isReverse ? 'true' : 'false');
     }
 
-    /* --- 데이터 구조화 정의 --- */
+    /* --- v3 공통 유틸 & 데이터 --- */
     const fireItems = [
       { key: 'ticket', name: '티켓' },
       { key: 'f-ember', name: '불씨' },
@@ -1056,910 +751,660 @@
       { key: 'black-oil', name: '흑색 유물 ▾', isExpandable: true, subTypes: ['A', 'B', 'C', 'D'], prefix: '흑유' },
       { key: 'crystals', name: '결정석 ▾', isExpandable: true, subTypes: ['하급', '중급', '상급', '특급', '불멸'], prefix: '' }
     ];
-
-    let isSyncingTickets = false; 
+    let isSyncingTickets = false;
+    let analysisCurManualOverride = false;
     const saveToLocal = (id, val) => localStorage.setItem('dual_save_' + id, val);
-
-    // 콤마가 포함된 정수 입력값도 안전하게 숫자로 변환합니다.
-    function toInt(value) {
-      const parsed = parseInt(String(value ?? '').replace(/,/g, '').trim(), 10);
-      return Number.isFinite(parsed) ? parsed : 0;
-    }
-
-    function formatWithCommas(value) {
-      const raw = String(value ?? '').replace(/,/g, '').trim();
-      if (raw === '') return '0';
-      const negative = raw.startsWith('-');
+    const toInt = v => { const n = parseInt(String(v ?? '').replace(/,/g, '').trim(), 10); return Number.isFinite(n) ? n : 0; };
+    const formatWithCommas = v => {
+      const raw = String(v ?? '').replace(/,/g, '').trim();
+      if (!raw) return '0';
+      const neg = raw.startsWith('-');
       const digits = raw.replace(/\D/g, '');
-      if (!digits) return '0';
-      return (negative ? '-' : '') + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    }
-
+      return digits ? (neg ? '-' : '') + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '0';
+    };
     function formatCommaInput(input) {
-      const original = input.value;
-      const caret = typeof input.selectionStart === 'number' ? input.selectionStart : original.length;
-      const digitsBeforeCaret = original.slice(0, caret).replace(/\D/g, '').length;
-      const digits = original.replace(/\D/g, '');
-      if (digits === '') {
-        input.value = '';
-        return;
-      }
+      const caret = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+      const digitsBefore = input.value.slice(0, caret).replace(/\D/g, '').length;
+      const digits = input.value.replace(/\D/g, '');
+      if (!digits) { input.value = ''; return; }
       const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       input.value = formatted;
-
-      if (document.activeElement === input && typeof input.setSelectionRange === 'function') {
-        let position = 0;
-        let seenDigits = 0;
-        while (position < formatted.length && seenDigits < digitsBeforeCaret) {
-          if (/\d/.test(formatted[position])) seenDigits++;
-          position++;
-        }
-        input.setSelectionRange(position, position);
+      if (document.activeElement === input && input.setSelectionRange) {
+        let pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[pos])) seen++; pos++; }
+        input.setSelectionRange(pos, pos);
       }
     }
-
     function setupCommaInputs() {
-      // 캡처 단계에서 먼저 콤마를 반영해야 기존 계산 이벤트가 항상 최신 입력값을 읽습니다.
-      document.addEventListener('input', function(event) {
-        const input = event.target;
-        if (input && input.matches && input.matches('[data-comma="true"]')) {
+      document.addEventListener('input', e => {
+        const input = e.target;
+        if (input && input.matches && input.matches('#beyond-pane [data-comma="true"], #analysis-pane [data-comma="true"], #gem-pane [data-comma="true"]')) {
           formatCommaInput(input);
         }
       }, true);
 
-      // text 입력으로 바뀐 숫자 칸에서도 v3처럼 키보드 위/아래 키로 증감할 수 있게 합니다.
-      document.addEventListener('keydown', function(event) {
-        const input = event.target;
-        if (!input || !input.matches || !input.matches('input[data-comma="true"]') || input.readOnly || input.disabled) return;
-        if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-        event.preventDefault();
-        const current = toInt(input.value);
-        const stepAttr = Number(input.getAttribute('step'));
+      // 1. 위/아래 방향키로 콤마 입력칸 증감 지원
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        const input = e.target;
+        if (!input || !input.matches || input.readOnly) return;
+        if (!input.matches('#beyond-pane [data-comma="true"], #analysis-pane [data-comma="true"], #gem-pane [data-comma="true"]')) return;
+
+        e.preventDefault();
+        const stepAttr = Number(input.getAttribute('step') || input.dataset.step || 1);
         const step = Number.isFinite(stepAttr) && stepAttr > 0 ? stepAttr : 1;
-        const direction = event.key === 'ArrowUp' ? 1 : -1;
-        const next = Math.max(0, current + direction * step);
-        input.value = next.toLocaleString('en-US');
+        const delta = e.key === 'ArrowUp' ? step : -step;
+        const nextVal = Math.max(0, toInt(input.value) + delta);
+        input.value = formatWithCommas(nextVal);
         input.dispatchEvent(new Event('input', { bubbles: true }));
       });
     }
-
-    function formatAllCommaInputs() {
-      document.querySelectorAll('[data-comma="true"]').forEach(formatCommaInput);
-    }
-
-    /* --- 빈칸 시 0 자동 처리 --- */
-    function setupAutoClearZero(inputElement) {
-      inputElement.addEventListener('focus', function() {
-        if (this.value === '0') this.value = '';
-      });
-      inputElement.addEventListener('blur', function() {
-        if (this.value.trim() === '') {
-          this.value = '0';
-          this.dispatchEvent(new Event('input')); // 값을 0으로 복구한 뒤 재계산 트리거
-        }
+    function setupAutoClearZero(el) {
+      el.addEventListener('focus', function() { if (this.value === '0') this.value = ''; });
+      el.addEventListener('blur', function() {
+        if (this.value.trim() === '') { this.value = '0'; this.dispatchEvent(new Event('input')); }
       });
     }
 
-    /* --- 자산 그리드 테이블 초기화 --- */
     function initFireGrid() {
       const tbody = document.getElementById('fire-grid-body');
       tbody.innerHTML = '';
-      
       fireItems.forEach(item => {
         const tr = document.createElement('tr');
-        
         if (item.isExpandable) {
-          tr.className = "expandable-row";
-          tr.onclick = () => toggleSubPanel(item.key);
-          tr.innerHTML = `
-            <td class="row-lbl" style="color: var(--accent);">${item.name}</td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-start" value="0" readonly style="opacity: 1.0; cursor:pointer;"></td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-cur" value="0" readonly style="opacity: 1.0; cursor:pointer;"></td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-diff" value="0" readonly></td>
-          `;
+          tr.className = 'expandable-row';
+          tr.onclick = () => document.getElementById(`sub-row-${item.key}`).classList.toggle('open');
+          tr.innerHTML = `<td class="row-lbl" style="color:var(--accent);">${item.name}</td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-start" value="0" readonly></td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-cur" value="0" readonly></td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-diff" value="0" readonly></td>`;
           tbody.appendChild(tr);
-
           const subTr = document.createElement('tr');
-          subTr.id = `sub-row-${item.key}`;
-          subTr.className = "sub-panel-row";
-          
-          let subTableHTML = `<td colspan="4"><table class="sub-table"><tbody>`;
-          
-          item.subTypes.forEach(type => {
-            const displayLabel = item.prefix ? `${item.prefix} ${type}` : type;
-            subTableHTML += `
-              <tr>
-                <td style="color:var(--text); opacity:0.7; width:80px; text-align:left; padding-left:10px;">${displayLabel}</td>
-                <td><input type="text" inputmode="numeric" data-comma="true" id="sub-${item.key}-${type}-start" value="0" class="watch-sub-start" data-key="${item.key}" data-type="${type}"></td>
-                <td><input type="text" inputmode="numeric" data-comma="true" id="sub-${item.key}-${type}-cur" value="0" class="watch-sub-cur" data-key="${item.key}" data-type="${type}"></td>
-                <td style="color:var(--point); font-size:12px; font-weight:bold; width:60px;" id="sub-${item.key}-${type}-diff">0</td>
-              </tr>
-            `;
-          });
-
-          subTableHTML += `</tbody></table></td>`;
-          subTr.innerHTML = subTableHTML;
+          subTr.id = `sub-row-${item.key}`; subTr.className = 'sub-panel-row';
+          const rows = item.subTypes.map(type => `<tr>
+            <td style="opacity:.7; width:80px; text-align:left; padding-left:10px;">${item.prefix ? item.prefix + ' ' + type : type}</td>
+            <td><input type="text" data-comma="true" id="sub-${item.key}-${type}-start" value="0" class="watch-sub-start" data-key="${item.key}" data-type="${type}"></td>
+            <td><input type="text" data-comma="true" id="sub-${item.key}-${type}-cur" value="0" class="watch-sub-cur" data-key="${item.key}" data-type="${type}"></td>
+            <td style="color:var(--point); font-weight:bold;" id="sub-${item.key}-${type}-diff">0</td>
+          </tr>`).join('');
+          subTr.innerHTML = `<td colspan="4"><table class="sub-table"><tbody>${rows}</tbody></table></td>`;
           tbody.appendChild(subTr);
-
         } else {
-          tr.innerHTML = `
-            <td class="row-lbl">${item.name}</td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-start" value="0" class="watch-fire-start"></td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-cur" value="0" class="watch-fire-cur"></td>
-            <td><input type="text" inputmode="numeric" data-comma="true" id="grid-${item.key}-diff" value="0" readonly></td>
-          `;
+          tr.innerHTML = `<td class="row-lbl">${item.name}</td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-start" value="0" class="watch-fire-start"></td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-cur" value="0" class="watch-fire-cur"></td>
+            <td><input type="text" data-comma="true" id="grid-${item.key}-diff" value="0" readonly></td>`;
           tbody.appendChild(tr);
         }
       });
-
-      document.querySelectorAll('.watch-fire-start, .watch-fire-cur, .watch-sub-start, .watch-sub-cur').forEach(input => {
-        setupAutoClearZero(input);
-      });
-
+      document.querySelectorAll('.watch-fire-start, .watch-fire-cur, .watch-sub-start, .watch-sub-cur').forEach(setupAutoClearZero);
       fireItems.forEach(item => {
         if (item.isExpandable) return;
-        const startInput = document.getElementById(`grid-${item.key}-start`);
-        const curInput = document.getElementById(`grid-${item.key}-cur`);
-
-        startInput.addEventListener('input', () => {
-          const cVal = toInt(curInput.value);
-          if (cVal === 0 || curInput.dataset.synced === "true" || curInput.dataset.synced === undefined) {
-            curInput.value = startInput.value;
-            curInput.dataset.synced = "true";
-            if (item.key === 'ticket' && !isSyncingTickets) document.getElementById('t-end').value = startInput.value;
-          }
-          if (item.key === 'ticket' && !isSyncingTickets) {
-            isSyncingTickets = true;
-            document.getElementById('t-start').value = startInput.value;
-            updateForm();
-            isSyncingTickets = false;
-          }
-          calcFireDiff();
-          syncToAnalysis();
+        const s = document.getElementById(`grid-${item.key}-start`), c = document.getElementById(`grid-${item.key}-cur`);
+        s.addEventListener('input', () => {
+          if (toInt(c.value) === 0 || c.dataset.synced !== 'false') { c.value = s.value; c.dataset.synced = 'true'; if (item.key === 'ticket' && !isSyncingTickets) document.getElementById('t-end').value = s.value; }
+          if (item.key === 'ticket' && !isSyncingTickets) { isSyncingTickets = true; document.getElementById('t-start').value = s.value; updateForm(); isSyncingTickets = false; }
+          calcFireDiff(); syncToAnalysis();
         });
-
-        curInput.addEventListener('input', () => {
-          curInput.dataset.synced = "false"; 
-          if (item.key === 'ticket' && !isSyncingTickets) {
-            isSyncingTickets = true;
-            document.getElementById('t-end').value = curInput.value;
-            updateForm();
-            isSyncingTickets = false;
-          }
-          calcFireDiff();
-          syncToAnalysis();
+        c.addEventListener('input', () => {
+          c.dataset.synced = 'false';
+          if (item.key === 'ticket' && !isSyncingTickets) { isSyncingTickets = true; document.getElementById('t-end').value = c.value; updateForm(); isSyncingTickets = false; }
+          if (item.key === 'f-item') analysisCurManualOverride = false;
+          calcFireDiff(); syncToAnalysis();
         });
       });
-
-      document.querySelectorAll('.watch-sub-start').forEach(input => {
-        input.addEventListener('input', function() {
-          const key = this.dataset.key;
-          const type = this.dataset.type;
-          const curIn = document.getElementById(`sub-${key}-${type}-cur`);
-          
-          if ((toInt(curIn.value)) === 0 || curIn.dataset.synced === "true" || curIn.dataset.synced === undefined) {
-            curIn.value = this.value;
-            curIn.dataset.synced = "true";
-          }
-          calcSubDiff(key);
-        });
-      });
-
-      document.querySelectorAll('.watch-sub-cur').forEach(input => {
-        input.addEventListener('input', function() {
-          this.dataset.synced = "false";
-          calcSubDiff(this.dataset.key);
-        });
-      });
+      document.querySelectorAll('.watch-sub-start').forEach(input => input.addEventListener('input', function() {
+        const curIn = document.getElementById(`sub-${this.dataset.key}-${this.dataset.type}-cur`);
+        if (toInt(curIn.value) === 0 || curIn.dataset.synced !== 'false') { curIn.value = this.value; curIn.dataset.synced = 'true'; }
+        calcSubDiff(this.dataset.key);
+      }));
+      document.querySelectorAll('.watch-sub-cur').forEach(input => input.addEventListener('input', function() {
+        this.dataset.synced = 'false'; calcSubDiff(this.dataset.key);
+      }));
     }
-
-    function toggleSubPanel(key) {
-      document.getElementById(`sub-row-${key}`).classList.toggle('open');
-    }
-
     function calcSubDiff(key) {
-      const itemConfig = fireItems.find(i => i.key === key);
-      if (!itemConfig) return;
-
-      let totalStart = 0;
-      let totalCur = 0;
-
-      itemConfig.subTypes.forEach(type => {
-        const sVal = toInt(document.getElementById(`sub-${key}-${type}-start`).value);
-        const cVal = toInt(document.getElementById(`sub-${key}-${type}-cur`).value);
+      const cfg = fireItems.find(i => i.key === key); if (!cfg) return;
+      let ts = 0, tc = 0;
+      cfg.subTypes.forEach(type => {
+        const s = toInt(document.getElementById(`sub-${key}-${type}-start`).value);
+        const c = toInt(document.getElementById(`sub-${key}-${type}-cur`).value);
         const curIn = document.getElementById(`sub-${key}-${type}-cur`);
-        
-        document.getElementById(`sub-${key}-${type}-diff`).innerText = (cVal - sVal) >= 0 ? `+${formatWithCommas(cVal - sVal)}` : formatWithCommas(cVal - sVal);
-        
-        totalStart += sVal;
-        totalCur += cVal;
-
-        saveToLocal(`sub-${key}-${type}-start`, sVal);
-        saveToLocal(`sub-${key}-${type}-cur`, cVal);
-        saveToLocal(`sub-${key}-${type}-synced`, curIn.dataset.synced || "true");
+        document.getElementById(`sub-${key}-${type}-diff`).innerText = (c - s) >= 0 ? `+${formatWithCommas(c - s)}` : formatWithCommas(c - s);
+        ts += s; tc += c;
+        saveToLocal(`sub-${key}-${type}-start`, s); saveToLocal(`sub-${key}-${type}-cur`, c); saveToLocal(`sub-${key}-${type}-synced`, curIn.dataset.synced || 'true');
       });
-
-      document.getElementById(`grid-${key}-start`).value = formatWithCommas(totalStart);
-      document.getElementById(`grid-${key}-cur`).value = formatWithCommas(totalCur);
-      
-      calcFireDiff();
-      syncToAnalysis(); 
+      document.getElementById(`grid-${key}-start`).value = formatWithCommas(ts);
+      document.getElementById(`grid-${key}-cur`).value = formatWithCommas(tc);
+      calcFireDiff(); syncToAnalysis();
     }
-
     function calcFireDiff() {
       fireItems.forEach(item => {
-        const startInput = document.getElementById(`grid-${item.key}-start`);
-        const curInput = document.getElementById(`grid-${item.key}-cur`);
-        const diffInput = document.getElementById(`grid-${item.key}-diff`);
-        
-        const startVal = toInt(startInput.value);
-        const curVal = toInt(curInput.value);
-        
-        diffInput.value = formatWithCommas(curVal - startVal);
-        
-        if (!item.isExpandable) {
-          saveToLocal(`grid-${item.key}-start`, startInput.value);
-          saveToLocal(`grid-${item.key}-cur`, curInput.value);
-          saveToLocal(`grid-${item.key}-synced`, curInput.dataset.synced || "true");
-        }
+        const s = document.getElementById(`grid-${item.key}-start`), c = document.getElementById(`grid-${item.key}-cur`), d = document.getElementById(`grid-${item.key}-diff`);
+        d.value = formatWithCommas(toInt(c.value) - toInt(s.value));
+        if (!item.isExpandable) { saveToLocal(`grid-${item.key}-start`, s.value); saveToLocal(`grid-${item.key}-cur`, c.value); saveToLocal(`grid-${item.key}-synced`, c.dataset.synced || 'true'); }
       });
     }
-
     function convertCurrentToStart() {
       fireItems.forEach(item => {
         if (item.isExpandable) {
-          item.subTypes.forEach(type => {
-            const curIn = document.getElementById(`sub-${item.key}-${type}-cur`);
-            const startIn = document.getElementById(`sub-${item.key}-${type}-start`);
-            startIn.value = curIn.value;
-            curIn.dataset.synced = "true";
-          });
+          item.subTypes.forEach(type => { const c = document.getElementById(`sub-${item.key}-${type}-cur`); document.getElementById(`sub-${item.key}-${type}-start`).value = c.value; c.dataset.synced = 'true'; });
           calcSubDiff(item.key);
         } else {
-          const curInput = document.getElementById(`grid-${item.key}-cur`);
-          const startInput = document.getElementById(`grid-${item.key}-start`);
-          startInput.value = curInput.value;
-          curInput.dataset.synced = "true";
-
-          if (item.key === 'ticket') {
-            document.getElementById('t-start').value = curInput.value;
-            document.getElementById('t-end').value = curInput.value;
-          }
+          const c = document.getElementById(`grid-${item.key}-cur`); document.getElementById(`grid-${item.key}-start`).value = c.value; c.dataset.synced = 'true';
+          if (item.key === 'ticket') { document.getElementById('t-start').value = c.value; document.getElementById('t-end').value = c.value; }
         }
       });
-      calcFireDiff();
-      updateForm();
-      syncToAnalysis();
-      alert("현재 개수가 모두 시작 개수로 전환되었습니다.");
+      calcFireDiff(); updateForm(); syncToAnalysis();
+    }
+    function resetDungeonTracker() {
+      if (!confirm('자산 현황판의 모든 데이터를 초기화할까요?')) return;
+      fireItems.forEach(item => {
+        if (item.isExpandable) {
+          item.subTypes.forEach(type => { const c = document.getElementById(`sub-${item.key}-${type}-cur`); document.getElementById(`sub-${item.key}-${type}-start`).value = 0; c.value = 0; c.dataset.synced = 'true'; });
+          calcSubDiff(item.key);
+        } else {
+          const c = document.getElementById(`grid-${item.key}-cur`); document.getElementById(`grid-${item.key}-start`).value = 0; c.value = 0; c.dataset.synced = 'true';
+        }
+      });
+      ['t-start','t-end','t-drop'].forEach(id => document.getElementById(id).value = 0);
+      analysisCurManualOverride = false;
+      calcFireDiff(); updateForm(); syncToAnalysis();
     }
 
-    /* --- 데이터 양방향 연동 세팅 (수정 시 완벽 연동) --- */
     function setupTwoWaySync() {
-      const bindGridCur = (calcId, gridId) => {
-        const el = document.getElementById(calcId);
-        if(el) {
-          el.addEventListener('input', function() {
-            const gridEl = document.getElementById(gridId);
-            gridEl.value = this.value; // 계산기 입력을 그리드에 덮어쓰기
-            gridEl.dataset.synced = "false";
-            
-            if(gridId.includes('sub-')) {
-              const parts = gridEl.id.split('-');
-              const key = parts[1]; // crystals 등
-              calcSubDiff(key); 
-            } else {
-              calcFireDiff();
-              syncToAnalysis();
-            }
-          });
-        }
+      const bind = (calcId, gridId) => {
+        const el = document.getElementById(calcId); if (!el) return;
+        el.addEventListener('input', function() {
+          const g = document.getElementById(gridId); g.value = this.value; g.dataset.synced = 'false';
+          if (calcId === 'f-item') analysisCurManualOverride = false;
+          if (gridId.includes('sub-')) calcSubDiff(gridId.split('-')[1]); else { calcFireDiff(); syncToAnalysis(); }
+        });
       };
-
-      // 계산기 자산 입력창 -> 던전 현황판 연동
-      bindGridCur('f-item', 'grid-f-item-cur');
-      bindGridCur('f-ember', 'grid-f-ember-cur');
-      bindGridCur('c1', 'sub-crystals-하급-cur');
-      bindGridCur('c2', 'sub-crystals-중급-cur');
-      bindGridCur('c3', 'sub-crystals-상급-cur');
-      bindGridCur('c4', 'sub-crystals-특급-cur');
-      bindGridCur('c5', 'sub-crystals-불멸-cur');
-
-      // 다섯 종류 결정석 시세 저장 및 효율 분석 갱신
-      const crystalPriceIds = ['a-p-low', 'a-p-mid', 'a-p-high', 'a-p-special', 'a-p-immortal'];
-      crystalPriceIds.forEach(id => {
-        const priceInput = document.getElementById(id);
-        if (!priceInput) return;
-        priceInput.addEventListener('input', function() {
+      bind('f-item','grid-f-item-cur'); bind('f-ember','grid-f-ember-cur');
+      bind('c1','sub-crystals-하급-cur'); bind('c2','sub-crystals-중급-cur'); bind('c3','sub-crystals-상급-cur'); bind('c4','sub-crystals-특급-cur'); bind('c5','sub-crystals-불멸-cur');
+      ['a-p-low','a-p-mid','a-p-high','a-p-special','a-p-immortal'].forEach(id => {
+        const el = document.getElementById(id); if (!el) return;
+        el.addEventListener('input', function() {
           saveToLocal(id, this.value);
-          if (id === 'a-p-low') {
-            const fPrice = document.getElementById('f-price');
-            if (fPrice && document.activeElement !== fPrice) fPrice.value = this.value;
-            calcFireCalc();
-          }
+          if (id === 'a-p-low') { const fp = document.getElementById('f-price'); if (fp && document.activeElement !== fp) fp.value = this.value; calcFireCalc(); }
           calcAnalysis();
         });
       });
-
-      // 겁화 효율 분석의 보유 겁화는 실제 자산과 분리해 독립적으로 저장합니다.
-      const analysisCurrentInput = document.getElementById('a-cur-item');
-      analysisCurrentInput.addEventListener('input', function() {
+      document.getElementById('a-cur-item').addEventListener('input', function() {
+        analysisCurManualOverride = true;
         saveToLocal('a-cur-item', toInt(this.value));
         calcAnalysis();
       });
+      document.getElementById('f-price').addEventListener('input', function() {
+        saveToLocal('a-p-low', this.value);
+        const ap = document.getElementById('a-p-low'); if (ap && document.activeElement !== ap) ap.value = this.value;
+        calcAnalysis(); calcFireCalc();
+      });
+    }
+    function getExpectedFireTotal() {
+      return toInt(document.getElementById('grid-f-item-cur').value) + toInt(document.getElementById('sub-crystals-하급-cur').value) +
+        toInt(document.getElementById('sub-crystals-중급-cur').value)*3 + toInt(document.getElementById('sub-crystals-상급-cur').value)*5 +
+        toInt(document.getElementById('sub-crystals-특급-cur').value)*10 + toInt(document.getElementById('sub-crystals-불멸-cur').value)*30;
+    }
+    function importExpectedFireToAnalysis() {
+      const total = getExpectedFireTotal();
+      analysisCurManualOverride = true;
+      document.getElementById('a-cur-item').value = formatWithCommas(total);
+      saveToLocal('a-cur-item', total); calcAnalysis();
+    }
+    function syncToAnalysis() {
+      if (!document.getElementById('a-cur-item')) return;
+      const set = (id, val) => { const el = document.getElementById(id); if (document.activeElement !== el) el.value = formatWithCommas(val); };
+      const curFire = toInt(document.getElementById('grid-f-item-cur').value);
+      set('f-item', curFire);
+      set('f-ember', toInt(document.getElementById('grid-f-ember-cur').value));
+      set('c1', toInt(document.getElementById('sub-crystals-하급-cur').value));
+      set('c2', toInt(document.getElementById('sub-crystals-중급-cur').value));
+      set('c3', toInt(document.getElementById('sub-crystals-상급-cur').value));
+      set('c4', toInt(document.getElementById('sub-crystals-특급-cur').value));
+      set('c5', toInt(document.getElementById('sub-crystals-불멸-cur').value));
+      // 3. 던전 아이템 겁화 수량을 효율 분석 '보유 겁화'에도 자동 반영
+      const aCur = document.getElementById('a-cur-item');
+      if (!analysisCurManualOverride && document.activeElement !== aCur) {
+        aCur.value = formatWithCommas(curFire);
+        saveToLocal('a-cur-item', curFire);
+      }
+      calcAnalysis(); calcFireCalc();
+    }
 
-      // 좌측 겁화 계산기의 하급 시세와 우측 분석기의 하결 시세 연동
-      const aPLow = document.getElementById('a-p-low');
-      const fPrice = document.getElementById('f-price');
-      if (fPrice) {
-        fPrice.addEventListener('input', function() {
-          saveToLocal('a-p-low', this.value);
-          if (aPLow && document.activeElement !== aPLow) aPLow.value = this.value;
-          calcAnalysis();
-          calcFireCalc();
+    let analysisGoal = 500;
+    function setAnalysisGoal(val, btn) { analysisGoal = val; document.querySelectorAll('.analysis-goal-btn').forEach(b => b.classList.toggle('active', b === btn)); calcAnalysis(); }
+    function calcAnalysis() {
+      const diff = Math.max(0, analysisGoal - toInt(document.getElementById('a-cur-item').value));
+      document.getElementById('a-need-count').innerText = diff.toLocaleString() + ' 개';
+      const opts = [
+        { key:'low', priceId:'a-p-low', fire:1, ember:30 }, { key:'mid', priceId:'a-p-mid', fire:3, ember:40 },
+        { key:'high', priceId:'a-p-high', fire:5, ember:50 }, { key:'special', priceId:'a-p-special', fire:10, ember:60 },
+        { key:'immortal', priceId:'a-p-immortal', fire:30, ember:70 }
+      ];
+      const res = opts.map(o => {
+        const unit = toInt(document.getElementById(o.priceId).value);
+        const qty = diff > 0 ? Math.ceil(diff / o.fire) : 0;
+        return { ...o, unit, qty, cost: qty * unit, ember: qty * o.ember, total: qty * o.fire };
+      });
+      const goldCands = diff > 0 ? res.filter(r => r.unit > 0).sort((a,b) => a.cost - b.cost || a.ember - b.ember) : [];
+      const emberCands = diff > 0 ? [...res].sort((a,b) => a.ember - b.ember || a.cost - b.cost) : [];
+      const bestGold = goldCands[0]?.key || null, bestEmber = emberCands[0]?.key || null;
+      res.forEach(r => {
+        const box = document.getElementById(`box-${r.key}`), badge = document.getElementById(`badge-${r.key}`);
+        box.classList.toggle('best-gold', r.key === bestGold); box.classList.toggle('best-time', r.key === bestEmber);
+        if (r.key === bestGold && r.key === bestEmber) { badge.className='badge gold'; badge.innerText='골드 + 불씨 절약'; badge.style.display='block'; }
+        else if (r.key === bestGold) { badge.className='badge gold'; badge.innerText='골드 가성비'; badge.style.display='block'; }
+        else if (r.key === bestEmber) { badge.className='badge time'; badge.innerText='불씨 절약'; badge.style.display='block'; }
+        else badge.style.display = 'none';
+        document.getElementById(`${r.key}-price`).innerText = (r.unit > 0 || diff === 0) ? r.cost.toLocaleString() + ' G' : '시세 입력 필요';
+        document.getElementById(`${r.key}-ember`).innerText = `🪨 결정석 ${r.qty.toLocaleString()}개 / 🔥 불씨 ${r.ember.toLocaleString()}개`;
+        document.getElementById(`${r.key}-desc`).innerText = `겁화 환산 ${r.total.toLocaleString()}개`;
+      });
+    }
+
+    let currentTargetGoal = 500;
+    function setFireGoal(val) { currentTargetGoal = val; saveToLocal('target', val); document.querySelectorAll('#fire-goal-group .select-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.value) === val)); calcFireCalc(); }
+    function calcFireCalc() {
+      const fItem = toInt(document.getElementById('f-item').value), fEmber = toInt(document.getElementById('f-ember').value), price = toInt(document.getElementById('f-price').value);
+      const cs = [1,2,3,4,5].map(i => toInt(document.getElementById('c'+i).value));
+      const total = fItem + cs[0] + cs[1]*3 + cs[2]*5 + cs[3]*10 + cs[4]*30;
+      const gap = Math.max(0, currentTargetGoal - total);
+      const emberDiff = fEmber - (cs[0]*30 + cs[1]*40 + cs[2]*50 + cs[3]*60 + cs[4]*70);
+      document.getElementById('res-total').innerText = `${total.toLocaleString()} / ${currentTargetGoal.toLocaleString()}`;
+      document.getElementById('res-gold').innerText = (gap * price).toLocaleString() + ' G';
+      document.getElementById('res-item-gap').innerText = gap.toLocaleString() + ' 개';
+      const el = document.getElementById('res-gap');
+      el.innerText = Math.abs(emberDiff).toLocaleString() + ' 개';
+      el.style.color = emberDiff >= 0 ? 'var(--success)' : '#ff5252';
+      el.previousElementSibling.innerText = emberDiff >= 0 ? '✨ 남는 불씨:' : '🔥 교환 부족분:';
+      document.getElementById('progress-bar').style.width = Math.min(100, total / currentTargetGoal * 100) + '%';
+    }
+
+    function syncCustomSelectRows() {
+      const normalDefaults = { '비욘드': '10', '네메': '20', '빅비': '20' };
+      const bossDefaults = { '주보 3종': '적줌 1장', '언노운': '적줌 1장', '하드 라키로스': '1억' };
+      const pairs = [
+        ['dungeon-name', 'normal-dungeon-custom-row', 'normal-dungeon-custom', ['비욘드', '네메', '빅비', 'custom']],
+        ['exp-dungeon-name', 'exp-dungeon-custom-row', 'exp-dungeon-custom', ['비욘드', '네메', '빅비', 'custom']],
+        ['boss-name', 'boss-custom-row', 'boss-custom', ['주보 3종', '언노운', '하드 라키로스', 'custom']]
+      ];
+
+      pairs.forEach(([selectId, rowId, inputId, presets]) => {
+        const select = document.getElementById(selectId);
+        const row = document.getElementById(rowId);
+        const input = document.getElementById(inputId);
+        if (!select || !row || !input) return;
+
+        const saved = localStorage.getItem('dual_save_' + selectId);
+        if (saved && !presets.includes(saved)) {
+          select.value = 'custom';
+          input.value = saved;
+        }
+
+        const applyVisibility = () => {
+          row.style.display = select.value === 'custom' ? 'grid' : 'none';
+        };
+
+        applyVisibility();
+        select.addEventListener('change', () => {
+          applyVisibility();
+          if (selectId === 'dungeon-name' && normalDefaults[select.value]) {
+            document.getElementById('n-price').value = normalDefaults[select.value];
+          }
+          if (selectId === 'boss-name' && bossDefaults[select.value] !== undefined) {
+            document.getElementById('boss-price').value = bossDefaults[select.value];
+          }
+          if (select.value === 'custom') input.focus();
+          updateForm();
+        });
+      });
+
+      const boostSelect = document.getElementById('boost-preset');
+      const boostRow = document.getElementById('custom-boost-row');
+      if (boostSelect && boostRow) {
+        const boostDefaults = { 300: '2000', 400: '3000', 500: '4000' };
+        const applyBoostVisibility = () => {
+          boostRow.style.display = boostSelect.value === 'custom' ? 'grid' : 'none';
+        };
+        applyBoostVisibility();
+        boostSelect.addEventListener('change', () => {
+          applyBoostVisibility();
+          const v = Number(boostSelect.value);
+          if (boostDefaults[v]) document.getElementById('p-price').value = boostDefaults[v];
+          if (boostSelect.value === 'custom') document.getElementById('custom-boost').focus();
+          updateForm();
         });
       }
     }
 
-    /* --- 던전 자산 예상 합계를 효율 분석으로 가져오기 --- */
-    function getExpectedFireTotal() {
-      const fItem = toInt(document.getElementById('grid-f-item-cur').value);
-      const c1 = toInt(document.getElementById('sub-crystals-하급-cur').value);
-      const c2 = toInt(document.getElementById('sub-crystals-중급-cur').value);
-      const c3 = toInt(document.getElementById('sub-crystals-상급-cur').value);
-      const c4 = toInt(document.getElementById('sub-crystals-특급-cur').value);
-      const c5 = toInt(document.getElementById('sub-crystals-불멸-cur').value);
-      return fItem + c1 + (c2 * 3) + (c3 * 5) + (c4 * 10) + (c5 * 30);
-    }
-
-    function importExpectedFireToAnalysis() {
-      const expectedTotal = getExpectedFireTotal();
-      const analysisInput = document.getElementById('a-cur-item');
-      analysisInput.value = formatWithCommas(expectedTotal);
-      saveToLocal('a-cur-item', expectedTotal);
-      calcAnalysis();
-    }
-
-    /* --- 데이터 연동 로직 --- */
-    function syncToAnalysis() {
-      if (!document.getElementById('a-cur-item')) return;
-      
-      const fItem = toInt(document.getElementById('grid-f-item-cur').value);
-      const fEmber = toInt(document.getElementById('grid-f-ember-cur').value);
-      const c1 = toInt(document.getElementById('sub-crystals-하급-cur').value);
-      const c2 = toInt(document.getElementById('sub-crystals-중급-cur').value);
-      const c3 = toInt(document.getElementById('sub-crystals-상급-cur').value);
-      const c4 = toInt(document.getElementById('sub-crystals-특급-cur').value);
-      const c5 = toInt(document.getElementById('sub-crystals-불멸-cur').value);
-
-      // 커서가 위치한(활성화된) 엘리먼트는 덮어쓰지 않도록 방어(커서 튐 방지)
-      const setIfNotFocused = (id, val) => {
-        const el = document.getElementById(id);
-        if (document.activeElement !== el) el.value = val;
-      };
-
-      setIfNotFocused('f-item', fItem);
-      setIfNotFocused('f-ember', fEmber);
-      setIfNotFocused('c1', c1);
-      setIfNotFocused('c2', c2);
-      setIfNotFocused('c3', c3);
-      setIfNotFocused('c4', c4);
-      setIfNotFocused('c5', c5);
-
-      // 시세는 입력 이벤트에서 실시간 관리되므로 여기서 강제 덮어쓰기 제외
-      calcAnalysis();
-      calcFireCalc();
-    }
-
-    /* --- 효율 분석기 로직 --- */
-    let analysisGoal = 500;
-    function setAnalysisGoal(val, btn) {
-      analysisGoal = val;
-      document.querySelectorAll('.analysis-goal-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      calcAnalysis();
-    }
-
-    function calcAnalysis() {
-      const current = toInt(document.getElementById('a-cur-item').value);
-      const diff = Math.max(0, analysisGoal - current);
-      document.getElementById('a-need-count').innerText = diff.toLocaleString() + " 개";
-
-      const crystalOptions = [
-        { key: 'low', priceId: 'a-p-low', firePerStone: 1, emberPerStone: 30 },
-        { key: 'mid', priceId: 'a-p-mid', firePerStone: 3, emberPerStone: 40 },
-        { key: 'high', priceId: 'a-p-high', firePerStone: 5, emberPerStone: 50 },
-        { key: 'special', priceId: 'a-p-special', firePerStone: 10, emberPerStone: 60 },
-        { key: 'immortal', priceId: 'a-p-immortal', firePerStone: 30, emberPerStone: 70 }
-      ];
-
-      const results = crystalOptions.map(option => {
-        const unitPrice = toInt(document.getElementById(option.priceId).value);
-        const quantity = diff > 0 ? Math.ceil(diff / option.firePerStone) : 0;
-        const fireTotal = quantity * option.firePerStone;
-        return {
-          ...option,
-          unitPrice,
-          quantity,
-          cost: quantity * unitPrice,
-          ember: quantity * option.emberPerStone,
-          fireTotal,
-          overflow: Math.max(0, fireTotal - diff)
-        };
-      });
-
-      // 골드 가성비는 시세가 입력된 결정석 중 총비용이 가장 낮은 방식으로 선정합니다.
-      const goldCandidates = diff > 0 ? results.filter(result => result.unitPrice > 0) : [];
-      goldCandidates.sort((a, b) => a.cost - b.cost || a.ember - b.ember);
-      const bestGold = goldCandidates.length ? goldCandidates[0].key : null;
-
-      // 불씨 절약은 필요한 불씨가 가장 적은 방식으로 선정합니다. 동률이면 골드가 낮은 쪽을 우선합니다.
-      const emberCandidates = diff > 0 ? [...results] : [];
-      emberCandidates.sort((a, b) => a.ember - b.ember || a.cost - b.cost);
-      const bestEmber = emberCandidates.length ? emberCandidates[0].key : null;
-
-      results.forEach(result => {
-        const key = result.key;
-        const box = document.getElementById(`box-${key}`);
-        const badge = document.getElementById(`badge-${key}`);
-        const isBestGold = result.key === bestGold;
-        const isBestEmber = result.key === bestEmber;
-
-        box.classList.toggle('best-gold', isBestGold);
-        box.classList.toggle('best-time', isBestEmber);
-
-        if (isBestGold && isBestEmber) {
-          badge.className = 'badge gold';
-          badge.innerText = '골드 + 불씨 절약';
-          badge.style.display = 'block';
-        } else if (isBestGold) {
-          badge.className = 'badge gold';
-          badge.innerText = '골드 가성비';
-          badge.style.display = 'block';
-        } else if (isBestEmber) {
-          badge.className = 'badge time';
-          badge.innerText = '불씨 절약';
-          badge.style.display = 'block';
-        } else {
-          badge.style.display = 'none';
-          badge.innerText = '';
-        }
-
-        const priceText = result.unitPrice > 0 || diff === 0
-          ? result.cost.toLocaleString() + ' G'
-          : '시세 입력 필요';
-        document.getElementById(`${key}-price`).innerText = priceText;
-        document.getElementById(`${key}-ember`).innerText =
-          `🪨 결정석 ${result.quantity.toLocaleString()}개 / 🔥 불씨 ${result.ember.toLocaleString()}개`;
-        document.getElementById(`${key}-desc`).innerText =
-          `겁화 환산 ${result.fireTotal.toLocaleString()}개`;
-      });
-    }
-
-    /* --- 전란의 겁화 계산기 로직 --- */
-    let currentTargetGoal = 500;
-    function setFireGoal(val) {
-      currentTargetGoal = val;
-      saveToLocal('target', val);
-      document.querySelectorAll('#fire-goal-group .select-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.value) === val));
-      calcFireCalc();
-    }
-
-    function calcFireCalc() {
-      const fItem = toInt(document.getElementById('f-item').value);
-      const fEmber = toInt(document.getElementById('f-ember').value);
-      const price = toInt(document.getElementById('f-price').value);
-      const c1 = toInt(document.getElementById('c1').value);
-      const c2 = toInt(document.getElementById('c2').value);
-      const c3 = toInt(document.getElementById('c3').value);
-      const c4 = toInt(document.getElementById('c4').value);
-      const c5 = toInt(document.getElementById('c5').value);
-
-      const fromCrystals = (c1 * 1) + (c2 * 3) + (c3 * 5) + (c4 * 10) + (c5 * 30);
-      const expectedTotal = fItem + fromCrystals;
-      const itemGap = Math.max(0, currentTargetGoal - expectedTotal);
-      const goldNeeded = itemGap * price;
-      const reqFireForCrystals = (c1 * 30) + (c2 * 40) + (c3 * 50) + (c4 * 60) + (c5 * 70);
-      const crystalFireDiff = fEmber - reqFireForCrystals;
-
-      document.getElementById('res-total').innerText = `${expectedTotal.toLocaleString()} / ${currentTargetGoal.toLocaleString()}`;
-      document.getElementById('res-gold').innerText = goldNeeded.toLocaleString() + " G";
-      document.getElementById('res-item-gap').innerText = itemGap.toLocaleString() + " 개";
-
-      const gapDisplay = document.getElementById('res-gap');
-      if (crystalFireDiff >= 0) {
-        gapDisplay.innerText = crystalFireDiff.toLocaleString() + " 개";
-        gapDisplay.style.color = "var(--success)";
-        gapDisplay.previousElementSibling.innerText = "✨ 남는 불씨:";
-      } else {
-        gapDisplay.innerText = Math.abs(crystalFireDiff).toLocaleString() + " 개";
-        gapDisplay.style.color = "#ff5252";
-        gapDisplay.previousElementSibling.innerText = "🔥 교환 부족분:";
-      }
-      
-      const progressPercent = Math.min(100, (expectedTotal / currentTargetGoal * 100));
-      document.getElementById('progress-bar').style.width = progressPercent + "%";
-    }
-
-    /* --- 잠쩔 양식 로직 --- */
-    function getDungeonMode() {
-      return localStorage.getItem('dual_save_dungeon_mode') || 'normal';
-    }
-
+    function getDungeonMode() { return localStorage.getItem('dual_save_dungeon_mode') || 'normal'; }
     function setDungeonMode(mode) {
       localStorage.setItem('dual_save_dungeon_mode', mode);
-      ['normal','exp','boss'].forEach(key => {
-        const btn = document.getElementById(`mode-${key}-btn`);
-        const fields = document.getElementById(key === 'normal' ? 'normal-fields' : key === 'exp' ? 'exp-fields' : 'boss-fields');
-        if (btn) btn.classList.toggle('active', mode === key);
-        if (fields) fields.style.display = mode === key ? 'flex' : 'none';
+      ['normal','exp','boss'].forEach(k => {
+        document.getElementById(`mode-${k}-btn`).classList.toggle('active', mode === k);
+        document.getElementById(`${k}-fields`).style.display = mode === k ? 'flex' : 'none';
       });
       updateForm();
     }
-
-    function getSelectedDungeonName(mode) {
-      if (mode === 'boss') {
-        const select = document.getElementById('boss-name');
-        if (select.value === 'custom') return document.getElementById('boss-custom').value.trim() || '직접입력';
-        return select.value || '주보 3종';
-      }
-      const select = document.getElementById(mode === 'normal' ? 'dungeon-name' : 'exp-dungeon-name');
-      if (select.value === 'custom') {
-        const custom = document.getElementById(mode === 'normal' ? 'normal-dungeon-custom' : 'exp-dungeon-custom').value.trim();
-        return custom || '직접입력';
-      }
-      return select.value || '비욘드';
-    }
-
-    function setupDungeonSelect(mode) {
-      const select = document.getElementById(mode === 'normal' ? 'dungeon-name' : 'exp-dungeon-name');
-      const row = document.getElementById(mode === 'normal' ? 'normal-dungeon-custom-row' : 'exp-dungeon-custom-row');
-      select.addEventListener('change', () => {
-        row.style.display = select.value === 'custom' ? 'grid' : 'none';
-        if (mode === 'normal') {
-          const defaults = { '비욘드': '10', '네메': '20', '빅비': '20' };
-          if (defaults[select.value]) document.getElementById('n-price').value = defaults[select.value];
-        }
-        updateForm();
-      });
-    }
-
-    function getSelectedBoost() {
-      const preset = document.getElementById('boost-preset').value;
-      return preset === 'custom'
-        ? Math.max(0, toInt(document.getElementById('custom-boost').value))
-        : Number(preset);
-    }
-
-    function applyBoostDefaultPrice() {
-      const defaults = { 300: '2000', 400: '3000', 500: '4000' };
-      const boost = getSelectedBoost();
-      if (defaults[boost]) document.getElementById('p-price').value = defaults[boost];
-    }
-
     function updateForm() {
       const ids = ['t-start','t-end','t-drop','seller','buyers','seller-exp','buyers-exp','seller-boss','buyers-boss','p-time','p-price','dungeon-name','exp-dungeon-name','normal-dungeon-custom','exp-dungeon-custom','n-price','n-count','boost-preset','custom-boost','boss-name','boss-custom','boss-price'];
-      ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) saveToLocal(id, el.value);
-      });
-
-      const s = toInt(document.getElementById('t-start').value);
-      const e = toInt(document.getElementById('t-end').value);
-      const d = toInt(document.getElementById('t-drop').value);
-      document.getElementById('t-result').value = formatWithCommas(s - e + d);
-
+      ids.forEach(id => { const el = document.getElementById(id); if (el) saveToLocal(id, el.value); });
+      document.getElementById('t-result').value = formatWithCommas(toInt(document.getElementById('t-start').value) - toInt(document.getElementById('t-end').value) + toInt(document.getElementById('t-drop').value));
       const mode = getDungeonMode();
-      const sellerId = mode === 'normal' ? 'seller' : mode === 'exp' ? 'seller-exp' : 'seller-boss';
-      const buyersId = mode === 'normal' ? 'buyers' : mode === 'exp' ? 'buyers-exp' : 'buyers-boss';
-      const seller = document.getElementById(sellerId).value;
-      const buyers = document.getElementById(buyersId).value;
+      const seller = document.getElementById(mode === 'normal' ? 'seller' : mode === 'exp' ? 'seller-exp' : 'seller-boss').value;
+      const buyers = document.getElementById(mode === 'normal' ? 'buyers' : mode === 'exp' ? 'buyers-exp' : 'buyers-boss').value;
       let text = `판매자(플레이): ${seller}\n구매자(잠수): ${buyers}\n`;
-
       if (mode === 'normal') {
-        const dungeonName = getSelectedDungeonName(mode);
-        const price = document.getElementById('n-price').value || '0';
-        const runs = document.getElementById('n-count').value || '0';
-        text += `금액: 판당 ${price}\n판수: ${dungeonName} ${runs}판`;
+        const sel = document.getElementById('dungeon-name');
+        const name = sel.value === 'custom' ? (document.getElementById('normal-dungeon-custom').value.trim() || '직접입력') : sel.value;
+        text += `금액: 판당 ${document.getElementById('n-price').value || '0'}\n판수: ${name} ${document.getElementById('n-count').value || '0'}판`;
       } else if (mode === 'exp') {
-        const dungeonName = getSelectedDungeonName(mode);
-        const boost = getSelectedBoost();
-        const time = document.getElementById('p-time').value || '0';
-        const price = document.getElementById('p-price').value || '0';
-        text += `금액: 시간당 ${price}\n던전 이용시간: ${dungeonName} ${boost}경증 ${time}시간`;
+        const sel = document.getElementById('exp-dungeon-name');
+        const name = sel.value === 'custom' ? (document.getElementById('exp-dungeon-custom').value.trim() || '직접입력') : sel.value;
+        const boost = document.getElementById('boost-preset').value === 'custom' ? Math.max(0, toInt(document.getElementById('custom-boost').value)) : Number(document.getElementById('boost-preset').value);
+        text += `금액: 시간당 ${document.getElementById('p-price').value || '0'}\n던전 이용시간: ${name} ${boost}경증 ${document.getElementById('p-time').value || '0'}시간`;
       } else {
-        const bossName = getSelectedDungeonName('boss');
-        const price = document.getElementById('boss-price').value.trim() || '금액 미입력';
-        text += `금액: ${price}\n던전 이용시간: ${bossName}`;
+        const sel = document.getElementById('boss-name');
+        const name = sel.value === 'custom' ? (document.getElementById('boss-custom').value.trim() || '직접입력') : sel.value;
+        text += `금액: ${document.getElementById('boss-price').value.trim() || '금액 미입력'}\n던전 이용시간: ${name}`;
       }
       document.getElementById('display').innerText = text;
     }
+    function copyForm() { navigator.clipboard.writeText(document.getElementById('display').innerText).then(() => alert('양식이 복사되었습니다!')); }
 
-    function resetDungeonTracker() {
-      if (confirm("자산 현황판의 모든 데이터를 초기화할까요? (연동된 계산기 데이터도 초기화됩니다)")) {
-        fireItems.forEach(item => {
-          if (item.isExpandable) {
-            item.subTypes.forEach(type => {
-              const curIn = document.getElementById(`sub-${item.key}-${type}-cur`);
-              document.getElementById(`sub-${item.key}-${type}-start`).value = 0;
-              curIn.value = 0;
-              curIn.dataset.synced = "true";
-            });
-            calcSubDiff(item.key);
-          } else {
-            const curInput = document.getElementById(`grid-${item.key}-cur`);
-            document.getElementById(`grid-${item.key}-start`).value = 0;
-            curInput.value = 0;
-            curInput.dataset.synced = "true";
-          }
-        });
-        document.getElementById('t-start').value = 0;
-        document.getElementById('t-end').value = 0;
-        document.getElementById('t-drop').value = 0;
-        calcFireDiff();
-        updateForm();
-        syncToAnalysis(); 
-      }
-    }
-
-    function copyForm() {
-      navigator.clipboard.writeText(document.getElementById('display').innerText).then(() => alert("양식이 복사되었습니다!"));
-    }
-
-    /* --- 보석 계산 로직 --- */
     const gemData = {
-      '일반': [1, 3, 9, 27, 81, 243],
-      '전직': [3, 9, 27, 81, 243, 729],
-      '각성': [9, 27, 81, 243, 729, 2187],
-      '광폭': [13, 39, 117, 351, 1053, 3159]
+      '일반':[1,3,9,27,81,243], '전직':[3,9,27,81,243,729],
+      '각성':[9,27,81,243,729,2187], '광폭':[13,39,117,351,1053,3159]
     };
-
     function initGem() {
-      const tbody = document.getElementById('gem-table-body');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('gem-table-body'); tbody.innerHTML = '';
       Object.keys(gemData).forEach(row => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td class="row-name">${row}</td>` +
-          gemData[row].map((m, i) => `<td class="input-cell"><input type="text" inputmode="numeric" data-comma="true" class="gem-in" data-row="${row}" data-idx="${i}" value="0" oninput="calcGem()"></td>`).join('') +
-          `<td class="row-total" id="gem-sum-${row}">0</td>`;
+        tr.innerHTML = `<td class="row-name">${row}</td>` + gemData[row].map((m,i) => `<td class="input-cell"><input type="text" data-comma="true" class="gem-in" data-row="${row}" data-idx="${i}" value="0" oninput="calcGem()"></td>`).join('') + `<td class="row-total" id="gem-sum-${row}">0</td>`;
         tbody.appendChild(tr);
       });
-      document.querySelectorAll('.gem-in').forEach(input => setupAutoClearZero(input));
+      document.querySelectorAll('.gem-in').forEach(setupAutoClearZero);
     }
-
+    function resetGemInputs() {
+      document.querySelectorAll('#gem-pane .gem-in').forEach(inp => {
+        inp.value = '0';
+      });
+      calcGem();
+    }
     function calcGem() {
       const base = toInt(document.getElementById('base-val').value);
-      let gTotal = 0, pTotal = 0;
+      let gt = 0, pt = 0;
       Object.keys(gemData).forEach(row => {
-        let rowP = 0;
-        document.querySelectorAll(`.gem-in[data-row="${row}"]`).forEach(input => rowP += (toInt(input.value)) * gemData[row][input.dataset.idx]);
-        const rowG = rowP * base;
-        document.getElementById(`gem-sum-${row}`).innerText = rowG.toLocaleString();
-        gTotal += rowG;
-        pTotal += rowP;
+        let rp = 0;
+        document.querySelectorAll(`.gem-in[data-row="${row}"]`).forEach(inp => rp += toInt(inp.value) * gemData[row][inp.dataset.idx]);
+        const rg = rp * base; document.getElementById(`gem-sum-${row}`).innerText = rg.toLocaleString();
+        gt += rg; pt += rp;
       });
-      document.getElementById('grand-total').innerText = gTotal.toLocaleString();
-      document.getElementById('grand-point').innerText = pTotal.toLocaleString();
+      document.getElementById('grand-total').innerText = gt.toLocaleString();
+      document.getElementById('grand-point').innerText = pt.toLocaleString();
     }
 
-    /* --- 데이터 자동 로드 및 초기화 --- */
+    /* --- ✨ 경험치 계산기 v1 + 누적 차액 독립 모듈 --- */
+    (() => {
+      const STORAGE_KEY = 'classicExpIntegratedCalculator_v1';
+      const LEVEL_START = {
+        120:3000000000,121:3400000000,122:3800000000,123:4350000000,124:4900000000,125:5555555555,126:6280300500,127:7460057350,128:8860057350,129:9960045350,
+        130:12060057350,131:14527854517,132:17456448242,133:19756165153,134:22043675841,135:24523159847,136:29652554276,137:36855762489,138:47552465587,139:54858964288,
+        140:65060057350,141:76754814678,142:89871174250,143:100000000000,144:115805220478,145:130572427189,146:150872411444,147:175810027294,148:205071335750,149:230854763650,
+        150:270000000000,151:310000000000,152:352000000000,153:396100000000,154:442405000000,155:491025250000,156:542076512500,157:595680338125,158:651964355031,159:711062572782,
+        160:773115701421,161:838271486492,162:906685060817,163:978519313858,164:1053945279551,165:1133142543529,166:1216299670706,167:1303614654242,168:1395295386955,169:1491560156304,170:1592638164120
+      };
+      const pane = document.getElementById('exp-pane');
+      const $ = id => pane.querySelector('#' + id);
+      const levels = Object.keys(LEVEL_START).map(Number).sort((a,b)=>a-b);
+      const fmt = n => Math.floor(n).toLocaleString('ko-KR');
+      const parseDigits = v => { const d = String(v ?? '').replace(/[^0-9]/g,''); if (!d) return null; const n = Number(d); return Number.isSafeInteger(n) ? n : null; };
+      const formatNumericInput = inp => {
+        const before = inp.value.slice(0, inp.selectionStart ?? inp.value.length).replace(/[^0-9]/g,'').length;
+        const digits = inp.value.replace(/[^0-9]/g,'');
+        inp.value = digits ? Number(digits).toLocaleString('en-US') : '';
+        let pos = 0, seen = 0;
+        while (pos < inp.value.length && seen < before) { if (/\d/.test(inp.value[pos])) seen++; pos++; }
+        try { inp.setSelectionRange(pos, pos); } catch(e){}
+      };
+      const koreanExp = v => {
+        if (!Number.isFinite(v) || v < 0) return '-';
+        let n = Math.floor(v); if (!n) return '0 EXP';
+        const parts = [];
+        const t = Math.floor(n / 1e12); n %= 1e12; if (t) parts.push(`${fmt(t)}조`);
+        const h = Math.floor(n / 1e8); n %= 1e8; if (h) parts.push(`${fmt(h)}억`);
+        const w = Math.floor(n / 1e4); const r = n % 1e4; if (w) parts.push(`${fmt(w)}만`); if (r) parts.push(fmt(r));
+        return parts.join(' ') + ' EXP';
+      };
+      const getLevelForExp = exp => {
+        if (exp === null || !Number.isFinite(exp)) return null;
+        if (exp < LEVEL_START[120]) return 119;
+        for (let i=0; i<levels.length-1; i++) if (exp >= LEVEL_START[levels[i]] && exp < LEVEL_START[levels[i+1]]) return levels[i];
+        return 170;
+      };
+      const targetSelect = $('targetLevel');
+      levels.forEach(lv => { const o = document.createElement('option'); o.value = String(lv); o.textContent = `${lv} 레벨`; if (lv === 170) o.selected = true; targetSelect.appendChild(o); });
+
+      let saved = { targetLevel:170, currentTotalExp:'', afterTotalExp:'', driverExp:'', clearTime:'', passengerExp:'' };
+      try { saved = { ...saved, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; } catch(e){}
+      targetSelect.value = String(levels.includes(Number(saved.targetLevel)) ? Number(saved.targetLevel) : 170);
+      $('currentTotalExp').value = saved.currentTotalExp || '';
+      $('afterTotalExp').value = saved.afterTotalExp || '';
+      $('driverExp').value = saved.driverExp || '';
+      $('clearTime').value = saved.clearTime || '';
+      $('passengerExp').value = saved.passengerExp || '';
+
+      const getCalculationTotalExp = () => {
+        const afterExp = parseDigits($('afterTotalExp').value);
+        return afterExp !== null ? afterExp : parseDigits($('currentTotalExp').value);
+      };
+
+      const updateExpDelta = () => {
+        const beforeExp = parseDigits($('currentTotalExp').value);
+        const afterExp = parseDigits($('afterTotalExp').value);
+        const panel = $('expDeltaPanel');
+        panel.classList.remove('negative');
+        if (beforeExp === null || afterExp === null) {
+          $('expGainOut').textContent = '-';
+          $('expGainKorean').textContent = '획득 전·후 누적 경험치를 모두 입력하세요.';
+          $('expGrowthOut').textContent = '-';
+          $('expBasisOut').textContent = '획득 전 누적 경험치 대비';
+          return;
+        }
+        const delta = afterExp - beforeExp;
+        const sign = delta < 0 ? '−' : '';
+        const growthSign = delta > 0 ? '+' : delta < 0 ? '−' : '';
+        const absDelta = Math.abs(delta);
+        $('expGainOut').textContent = `${sign}${fmt(absDelta)} EXP`;
+        $('expGainKorean').textContent = `${sign}${koreanExp(absDelta)}`;
+        if (delta < 0) {
+          panel.classList.add('negative');
+          $('expBasisOut').textContent = '누적 경험치가 감소했습니다. 입력값을 확인하세요.';
+        } else {
+          $('expBasisOut').textContent = '획득 전 누적 경험치 대비';
+        }
+        $('expGrowthOut').textContent = beforeExp > 0 ? `${growthSign}${(absDelta / beforeExp * 100).toFixed(2)}%` : (delta === 0 ? '0.00%' : '계산 불가');
+      };
+
+      let latestCalc = { driverHourly:null, passengerHourly:null };
+      const formatDuration = h => {
+        if (!Number.isFinite(h) || h < 0) return '-';
+        const m = Math.floor(h * 60);
+        return `${Math.floor(m/1440)}일 ${Math.floor((m%1440)/60)}시간 ${m%60}분`;
+      };
+      const renderTable = (cur, target) => {
+        const tb = $('levelTableBody'); tb.innerHTML = '';
+        levels.forEach(lv => {
+          const start = LEVEL_START[lv], next = lv < 170 ? LEVEL_START[lv+1] : null;
+          const tr = document.createElement('tr');
+          if (lv === cur) tr.classList.add('current');
+          if (lv === target) tr.classList.add('target');
+          const c0 = document.createElement('td'); c0.textContent = `${lv}레벨`;
+          if (lv === cur) c0.insertAdjacentHTML('beforeend','<span class="exp-tag">현재</span>');
+          if (lv === target) c0.insertAdjacentHTML('beforeend','<span class="exp-tag goal">목표</span>');
+          tr.appendChild(c0);
+          [fmt(start), next === null ? '-' : fmt(next), next === null ? '만렙' : fmt(next-start)].forEach(txt => {
+            const td = document.createElement('td'); td.textContent = txt; tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      };
+      const updateEstimate = () => {
+        const total = getCalculationTotalExp(), target = Number(targetSelect.value);
+        const rem = total === null ? null : Math.max(0, LEVEL_START[target] - total);
+        const dh = rem !== null && latestCalc.driverHourly > 0 ? rem / latestCalc.driverHourly : null;
+        const ph = rem !== null && latestCalc.passengerHourly > 0 ? rem / latestCalc.passengerHourly : null;
+        const show = h => h === null ? '계산 대기' : `${h.toFixed(1)}시간 · ${formatDuration(h)}`;
+        $('estimateResults').innerHTML = `<strong>목표 레벨 달성 예상 시간</strong><br>남은 경험치: <strong>${rem === null ? '경험치 입력 필요' : fmt(rem) + ' EXP'}</strong><br>기사 기준: <strong>${show(dh)}</strong><br>승객 기준: <strong>${show(ph)}</strong>`;
+      };
+      const calculateLevel = () => {
+        const total = getCalculationTotalExp(), target = Number(targetSelect.value), targetExp = LEVEL_START[target];
+        $('targetLevelOut').textContent = `${target}레벨`;
+        if (total === null) {
+          ['currentLevelOut','remainingExpOut','nextLevelExpOut','overallPercent','levelPercent'].forEach(id => $(id).textContent = '-');
+          $('overallBar').style.width = '0%'; $('levelBar').style.width = '0%';
+          $('levelStatus').className = 'exp-status'; $('levelStatus').textContent = '현재 누적 경험치를 입력하면 자동으로 계산됩니다.';
+          renderTable(null, target); return;
+        }
+        const cur = getLevelForExp(total), rem = Math.max(0, targetExp - total), reached = total >= targetExp, before = cur === 119;
+        $('currentLevelOut').textContent = before ? '120 미만' : `${cur}레벨`;
+        const s = before ? 0 : LEVEL_START[cur], n = before ? LEVEL_START[120] : (cur < 170 ? LEVEL_START[cur+1] : LEVEL_START[170]);
+        const lvlPct = cur >= 170 ? 100 : (n > s ? Math.max(0, Math.min(100, (total - s) / (n - s) * 100)) : 100);
+        const ovPct = Math.max(0, Math.min(100, total / targetExp * 100));
+        $('currentLevelRange').textContent = before ? '120레벨 이전' : cur === 170 ? '최고 레벨' : `${fmt(s)} ~ ${fmt(n-1)}`;
+        $('remainingExpOut').textContent = fmt(rem);
+        $('remainingExpKorean').textContent = reached ? '목표 경험치 달성' : koreanExp(rem);
+        $('nextLevelLabel').textContent = cur >= 170 ? '최고 레벨' : `다음 레벨(${cur+1})까지`;
+        $('nextLevelExpOut').textContent = cur >= 170 ? '만렙' : fmt(Math.max(0, n - total));
+        $('nextLevelName').textContent = cur >= 170 ? '만렙 도달' : koreanExp(Math.max(0, n - total));
+        $('overallPercent').textContent = `${ovPct.toFixed(2)}%`; $('overallBar').style.width = `${ovPct}%`;
+        $('levelPercent').textContent = before ? '120레벨 이전' : `${lvlPct.toFixed(2)}%`; $('levelBar').style.width = `${before ? 0 : lvlPct}%`;
+        $('levelStatus').className = 'exp-status' + (reached ? ' good' : '');
+        $('levelStatus').textContent = reached ? `${target}레벨 목표 도달 (+${fmt(total - targetExp)} EXP)` : `${cur >= 120 ? cur + '레벨 진행 중 · ' : ''}목표까지 ${fmt(rem)} EXP 남음`;
+        renderTable(cur, target);
+      };
+      const calculateHourly = () => {
+        const d = parseDigits($('driverExp').value), p = parseDigits($('passengerExp').value), raw = $('clearTime').value.trim();
+        const t = raw === '' ? null : Number(raw);
+        if (d === null || p === null || t === null || !Number.isFinite(t) || t < 0) {
+          ['runTimeOut','runsHourOut','driverPerRunOut','passengerPerRunOut','driverHourlyOut','passengerHourlyOut','driverHourlyKorean','passengerHourlyKorean'].forEach(id => $(id).textContent = '-');
+          latestCalc = { driverHourly:null, passengerHourly:null }; updateEstimate(); return;
+        }
+        const runTime = t + 30, dRun = d * 2, pRun = d + p, rph = 3600 / runTime;
+        const dh = Math.floor(dRun * rph), ph = Math.floor(pRun * rph);
+        latestCalc = { driverHourly:dh, passengerHourly:ph };
+        $('runTimeOut').textContent = `${fmt(runTime)}초`; $('runsHourOut').textContent = `${rph.toFixed(2)}회`;
+        $('driverPerRunOut').textContent = `${fmt(dRun)} EXP`; $('passengerPerRunOut').textContent = `${fmt(pRun)} EXP`;
+        $('driverHourlyOut').textContent = `${fmt(dh)} EXP`; $('passengerHourlyOut').textContent = `${fmt(ph)} EXP`;
+        $('driverHourlyKorean').textContent = koreanExp(dh); $('passengerHourlyKorean').textContent = koreanExp(ph);
+        $('hourlyStatus').className = 'exp-status good';
+        $('hourlyStatus').textContent = `기사 ${fmt(dRun)} EXP · 승객 ${fmt(pRun)} EXP (${fmt(t)}초 + 30초)`;
+        updateEstimate();
+      };
+      const saveExp = () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            targetLevel: Number(targetSelect.value),
+            currentTotalExp: $('currentTotalExp').value,
+            afterTotalExp: $('afterTotalExp').value,
+            driverExp: $('driverExp').value,
+            clearTime: $('clearTime').value,
+            passengerExp: $('passengerExp').value
+          }));
+          $('expSaveStatus').textContent = '이 브라우저에 자동 저장됨';
+        } catch(e){}
+      };
+
+      pane.querySelectorAll('.exp-tab-btn').forEach(btn => btn.addEventListener('click', () => {
+        pane.querySelectorAll('.exp-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        pane.querySelectorAll('.exp-panel').forEach(pl => pl.classList.toggle('active', pl.id === btn.dataset.tab));
+      }));
+      targetSelect.addEventListener('change', () => { calculateLevel(); updateEstimate(); saveExp(); });
+      $('currentTotalExp').addEventListener('input', e => { formatNumericInput(e.target); updateExpDelta(); calculateLevel(); updateEstimate(); saveExp(); });
+      $('afterTotalExp').addEventListener('input', e => { formatNumericInput(e.target); updateExpDelta(); calculateLevel(); updateEstimate(); saveExp(); });
+      ['driverExp','passengerExp'].forEach(id => $(id).addEventListener('input', e => { formatNumericInput(e.target); calculateHourly(); saveExp(); }));
+      $('clearTime').addEventListener('input', () => { calculateHourly(); saveExp(); });
+      window.addEventListener('beforeunload', saveExp);
+      $('loadLevelExample').addEventListener('click', () => { targetSelect.value='170'; $('currentTotalExp').value='672,673,363,602'; $('afterTotalExp').value=''; updateExpDelta(); calculateLevel(); updateEstimate(); saveExp(); });
+      $('clearLevelInput').addEventListener('click', () => { $('currentTotalExp').value=''; $('afterTotalExp').value=''; updateExpDelta(); calculateLevel(); updateEstimate(); saveExp(); });
+      $('loadHourlyExample').addEventListener('click', () => { $('driverExp').value='31,746,000'; $('clearTime').value='34'; $('passengerExp').value='3,663,000'; calculateHourly(); saveExp(); });
+      $('clearHourlyInput').addEventListener('click', () => { $('driverExp').value=''; $('clearTime').value=''; $('passengerExp').value=''; calculateHourly(); saveExp(); });
+      $('copyAllResults').addEventListener('click', async () => {
+        const beforeExp = parseDigits($('currentTotalExp').value), afterExp = parseDigits($('afterTotalExp').value);
+        const total = getCalculationTotalExp(), target = Number(targetSelect.value);
+        const delta = beforeExp === null || afterExp === null ? null : afterExp - beforeExp;
+        const rem = total === null ? null : Math.max(0, LEVEL_START[target] - total);
+        const lines = [
+          '[경험치 계산 결과]',
+          `목표 레벨: ${target}레벨`,
+          `획득 전 누적: ${beforeExp === null ? '미입력' : fmt(beforeExp)}`,
+          `획득 후 누적: ${afterExp === null ? '미입력' : fmt(afterExp)}`,
+          `실제 획득량: ${delta === null ? '계산 불가' : (delta < 0 ? '−' : '') + fmt(Math.abs(delta)) + ' EXP'}`,
+          `남은 경험치: ${rem === null ? '계산 불가' : fmt(rem) + ' EXP'}`,
+          `기사 시간당: ${$('driverHourlyOut').textContent}`,
+          `승객 시간당: ${$('passengerHourlyOut').textContent}`
+        ].join('\n');
+        try { await navigator.clipboard.writeText(lines); $('expSaveStatus').textContent = '계산 결과를 복사했습니다.'; } catch(e){}
+      });
+      ['currentTotalExp','afterTotalExp','driverExp','passengerExp'].forEach(id => { if ($(id).value) formatNumericInput($(id)); });
+      updateExpDelta(); calculateLevel(); calculateHourly(); updateEstimate();
+    })();
+
+    /* --- v3 초기화 --- */
     window.onload = function() {
-      initFireGrid();
-      initGem();
-      setupCommaInputs();
-
-      document.querySelectorAll('.auto-clear-zero').forEach(input => setupAutoClearZero(input));
-      
-      // ✨ 양방향 연동 이벤트 활성화
+      initFireGrid(); initGem(); setupCommaInputs();
+      document.querySelectorAll('.auto-clear-zero').forEach(setupAutoClearZero);
       setupTwoWaySync();
-
-      // 저장된 자산 데이터 불러오기
       fireItems.forEach(item => {
         if (item.isExpandable) {
           item.subTypes.forEach(type => {
-            const sVal = localStorage.getItem(`dual_save_sub-${item.key}-${type}-start`);
-            const cVal = localStorage.getItem(`dual_save_sub-${item.key}-${type}-cur`);
-            const syncState = localStorage.getItem(`dual_save_sub-${item.key}-${type}-synced`);
-            
-            if (sVal !== null) document.getElementById(`sub-${item.key}-${type}-start`).value = sVal;
-            if (cVal !== null) document.getElementById(`sub-${item.key}-${type}-cur`).value = cVal;
-            if (syncState !== null) document.getElementById(`sub-${item.key}-${type}-cur`).dataset.synced = syncState;
+            const s = localStorage.getItem(`dual_save_sub-${item.key}-${type}-start`), c = localStorage.getItem(`dual_save_sub-${item.key}-${type}-cur`), sy = localStorage.getItem(`dual_save_sub-${item.key}-${type}-synced`);
+            if (s !== null) document.getElementById(`sub-${item.key}-${type}-start`).value = s;
+            if (c !== null) document.getElementById(`sub-${item.key}-${type}-cur`).value = c;
+            if (sy !== null) document.getElementById(`sub-${item.key}-${type}-cur`).dataset.synced = sy;
           });
           calcSubDiff(item.key);
         } else {
-          const sVal = localStorage.getItem(`dual_save_grid-${item.key}-start`);
-          const cVal = localStorage.getItem(`dual_save_grid-${item.key}-cur`);
-          const syncState = localStorage.getItem(`dual_save_grid-${item.key}-synced`);
-          
-          if (sVal !== null) document.getElementById(`grid-${item.key}-start`).value = sVal;
-          if (cVal !== null) document.getElementById(`grid-${item.key}-cur`).value = cVal;
-          if (syncState !== null) document.getElementById(`grid-${item.key}-cur`).dataset.synced = syncState;
+          const s = localStorage.getItem(`dual_save_grid-${item.key}-start`), c = localStorage.getItem(`dual_save_grid-${item.key}-cur`), sy = localStorage.getItem(`dual_save_grid-${item.key}-synced`);
+          if (s !== null) document.getElementById(`grid-${item.key}-start`).value = s;
+          if (c !== null) document.getElementById(`grid-${item.key}-cur`).value = c;
+          if (sy !== null) document.getElementById(`grid-${item.key}-cur`).dataset.synced = sy;
         }
       });
-
-      // 기타 양식 필드 불러오기
-      const otherFields = ['t-start','t-end','t-drop','seller','buyers','seller-exp','buyers-exp','seller-boss','buyers-boss','p-time','p-price','dungeon-name','exp-dungeon-name','normal-dungeon-custom','exp-dungeon-custom','n-price','n-count','boost-preset','custom-boost','boss-name','boss-custom','boss-price'];
-      otherFields.forEach(id => {
+      ['t-start','t-end','t-drop','seller','buyers','seller-exp','buyers-exp','seller-boss','buyers-boss','p-time','p-price','dungeon-name','exp-dungeon-name','normal-dungeon-custom','exp-dungeon-custom','n-price','n-count','boost-preset','custom-boost','boss-name','boss-custom','boss-price','a-p-low','a-p-mid','a-p-high','a-p-special','a-p-immortal','a-cur-item'].forEach(id => {
         const v = localStorage.getItem('dual_save_' + id);
         if (v !== null && document.getElementById(id)) document.getElementById(id).value = v;
       });
-      // 이전 버전의 경증 설정을 사용하던 경우 해당 모드를 이어받습니다.
-      if (localStorage.getItem('dual_save_dungeon_mode') === null) {
-        const oldMode = localStorage.getItem('dual_save_mode');
-        const oldExp = localStorage.getItem('dual_save_p-exp');
-        localStorage.setItem('dual_save_dungeon_mode', (oldMode === 'exp' || (oldExp !== null && Number(oldExp) > 0)) ? 'exp' : 'normal');
+      // 2. 보스 기본 금액(1억) 및 4. 하결 시세(700,000) ↔ 하급 시세 연동
+      const bossName = document.getElementById('boss-name');
+      const bossPrice = document.getElementById('boss-price');
+      if (bossName && bossPrice && bossName.value === '하드 라키로스' && !bossPrice.value.trim()) {
+        bossPrice.value = '1억';
       }
-      // 기사와 승객은 두 모드에서 같은 값을 사용하도록 동기화합니다.
-      const sellerNormal = document.getElementById('seller');
-      const buyersNormal = document.getElementById('buyers');
-      const sellerExp = document.getElementById('seller-exp');
-      const buyersExp = document.getElementById('buyers-exp');
-      if (localStorage.getItem('dual_save_seller-exp') === null) sellerExp.value = sellerNormal.value;
-      if (localStorage.getItem('dual_save_buyers-exp') === null) buyersExp.value = buyersNormal.value;
-      sellerNormal.addEventListener('input', () => { sellerExp.value = sellerNormal.value; updateForm(); });
-      sellerExp.addEventListener('input', () => { sellerNormal.value = sellerExp.value; updateForm(); });
-      buyersNormal.addEventListener('input', () => { buyersExp.value = buyersNormal.value; updateForm(); });
-      buyersExp.addEventListener('input', () => { buyersNormal.value = buyersExp.value; updateForm(); });
-
-      const boostSelect = document.getElementById('boost-preset');
-      const bossSelect = document.getElementById('boss-name');
-      if (bossSelect) {
-        const savedBoss = localStorage.getItem('dual_save_boss-name');
-        if (savedBoss && !['주보 3종','언노운','하드 라키로스','custom'].includes(savedBoss)) { bossSelect.value = 'custom'; document.getElementById('boss-custom').value = savedBoss; }
-        document.getElementById('boss-custom-row').style.display = bossSelect.value === 'custom' ? 'grid' : 'none';
-        const bossDefaultPrices = {
-  '주보 3종': '적줌 1장',
-  '언노운': '적줌 1장',
-  '하드 라키로스': '1억'
-};
-
-bossSelect.addEventListener('change', () => {
-  document.getElementById('boss-custom-row').style.display =
-    bossSelect.value === 'custom' ? 'grid' : 'none';
-
-  const priceInput = document.getElementById('boss-price');
-
-  if (bossDefaultPrices[bossSelect.value] !== undefined) {
-    priceInput.value = bossDefaultPrices[bossSelect.value];
-  }
-
-  updateForm();
-});
-document.getElementById('boss-price').value =
-  bossDefaultPrices['하드 라키로스'];
+      const lowPrice = document.getElementById('a-p-low');
+      const firePrice = document.getElementById('f-price');
+      if (lowPrice && !localStorage.getItem('dual_save_a-p-low')) {
+        lowPrice.value = '700,000';
       }
-
-      const sellerBoss = document.getElementById('seller-boss');
-      const buyersBoss = document.getElementById('buyers-boss');
-      if (localStorage.getItem('dual_save_seller-boss') === null) sellerBoss.value = sellerNormal.value;
-      if (localStorage.getItem('dual_save_buyers-boss') === null) buyersBoss.value = buyersNormal.value;
-      sellerBoss.addEventListener('input', updateForm); buyersBoss.addEventListener('input', updateForm);
-      // 기존 버전에서 저장된 임의 던전 이름도 직접입력 값으로 보존합니다.
-      ['normal','exp'].forEach(mode => {
-        const id = mode === 'normal' ? 'dungeon-name' : 'exp-dungeon-name';
-        const select = document.getElementById(id);
-        const saved = localStorage.getItem('dual_save_' + id);
-        if (saved && !['비욘드','네메','빅비','custom'].includes(saved)) {
-          select.value = 'custom';
-          document.getElementById(mode + '-dungeon-custom').value = saved;
-        }
-      });
-      if (localStorage.getItem('dual_save_exp-dungeon-name') === null) {
-        document.getElementById('exp-dungeon-name').value = document.getElementById('dungeon-name').value || '비욘드';
+      if (lowPrice && firePrice) {
+        firePrice.value = lowPrice.value || '700,000';
       }
-      document.getElementById('normal-dungeon-custom-row').style.display = document.getElementById('dungeon-name').value === 'custom' ? 'grid' : 'none';
-      document.getElementById('exp-dungeon-custom-row').style.display = document.getElementById('exp-dungeon-name').value === 'custom' ? 'grid' : 'none';
-      setupDungeonSelect('normal'); setupDungeonSelect('exp');
-      document.getElementById('custom-boost-row').style.display = boostSelect.value === 'custom' ? 'grid' : 'none';
-      boostSelect.addEventListener('change', function() {
-        document.getElementById('custom-boost-row').style.display = this.value === 'custom' ? 'grid' : 'none';
-        applyBoostDefaultPrice();
-        updateForm();
-      });
-      // 최초 사용 시 선택된 던전/버프에 맞는 기본 금액을 설정합니다.
-      if (localStorage.getItem('dual_save_n-price') === null) {
-        const initialDungeon = document.getElementById('dungeon-name').value;
-        document.getElementById('n-price').value = ({ '비욘드':'10', '네메':'20', '빅비':'20' })[initialDungeon] || '10';
-      }
-      if (localStorage.getItem('dual_save_p-price') === null) {
-        const initialBoost = document.getElementById('boost-preset').value;
-        document.getElementById('p-price').value = ({ '300':'2000', '400':'3000', '500':'4000' })[initialBoost] || '2000';
-      }
-      setDungeonMode(['normal','exp','boss'].includes(getDungeonMode()) ? getDungeonMode() : 'normal');
-
-      // 결정석 시세 기본값을 새 기준으로 한 번 적용하고, 이후에는 사용자가 수정한 값을 유지합니다.
-      const crystalPriceDefaults = {
-        'a-p-low': 700000,
-        'a-p-mid': 16000000,
-        'a-p-high': 35000000,
-        'a-p-special': 90000000,
-        'a-p-immortal': 300000000
-      };
-      const priceDefaultsVersion = localStorage.getItem('dual_save_crystal_price_version');
-      if (priceDefaultsVersion !== '2') {
-        Object.entries(crystalPriceDefaults).forEach(([id, value]) => {
-          document.getElementById(id).value = value;
-          saveToLocal(id, value);
-        });
-        localStorage.setItem('dual_save_crystal_price_version', '2');
-      }
-      Object.keys(crystalPriceDefaults).forEach(id => {
-        const savedPrice = localStorage.getItem('dual_save_' + id);
-        if (savedPrice !== null) document.getElementById(id).value = savedPrice;
-      });
-      document.getElementById('f-price').value = document.getElementById('a-p-low').value;
-
-      // 효율 분석의 보유 겁화는 실제 자산과 별도로 저장합니다.
-      const savedAnalysisCurrent = localStorage.getItem('dual_save_a-cur-item');
-      if (savedAnalysisCurrent !== null) {
-        document.getElementById('a-cur-item').value = savedAnalysisCurrent;
-      } else {
-        // 최초 진입 시에는 던전 아이템의 보유 겁화만 가져옵니다.
-        // 결정석 환산분까지 포함하려면 '예상 합계 불러오기'를 누릅니다.
-        const dungeonFire = toInt(document.getElementById('grid-f-item-cur').value);
-        document.getElementById('a-cur-item').value = dungeonFire;
-        saveToLocal('a-cur-item', dungeonFire);
-      }
-
-      // 겁화 목표 로드
-      const savedTarget = localStorage.getItem('dual_save_target');
-      if (savedTarget) setFireGoal(parseInt(savedTarget));
-
-      // 레이아웃 좌우 세팅 불러오기
-      const savedLayout = localStorage.getItem('dual_save_layout_reverse');
-      if (savedLayout === 'true') {
+      if (localStorage.getItem('dual_save_layout_reverse') === 'true') {
         document.getElementById('beyond-wrapper-layout').classList.add('reverse');
-        if(document.getElementById('analysis-wrapper-layout')) {
-            document.getElementById('analysis-wrapper-layout').classList.add('reverse');
-        }
+        document.getElementById('analysis-wrapper-layout').classList.add('reverse');
       }
-
-      // 티켓 실시간 양방향 연동이벤트 설정
-      document.getElementById('t-start').addEventListener('input', function() {
-        if (!isSyncingTickets) {
-          isSyncingTickets = true;
-          const targetInput = document.getElementById('grid-ticket-start');
-          targetInput.value = this.value;
-          
-          const curInput = document.getElementById('grid-ticket-cur');
-          if (toInt(curInput.value) === 0 || curInput.dataset.synced === "true" || curInput.dataset.synced === undefined) {
-            curInput.value = this.value;
-            curInput.dataset.synced = "true";
-            document.getElementById('t-end').value = this.value;
-          }
-          calcFireDiff();
-          isSyncingTickets = false;
-        }
-      });
-
-      document.getElementById('t-end').addEventListener('input', function() {
-        if (!isSyncingTickets) {
-          isSyncingTickets = true;
-          const targetInput = document.getElementById('grid-ticket-cur');
-          targetInput.value = this.value;
-          targetInput.dataset.synced = "false"; 
-          calcFireDiff();
-          isSyncingTickets = false;
-        }
-      });
-
       document.querySelectorAll('.watch-beyond').forEach(el => el.addEventListener('input', updateForm));
-
-      formatAllCommaInputs();
-      calcFireDiff();
-      updateForm();
-      calcGem();
-      syncToAnalysis();
-      if (savedAnalysisCurrent === null) {
-        importExpectedFireToAnalysis();
-      } else {
-        calcAnalysis();
-      }
+      document.querySelectorAll('#beyond-pane [data-comma="true"], #analysis-pane [data-comma="true"], #gem-pane [data-comma="true"]').forEach(formatCommaInput);
+      syncCustomSelectRows();
+      setDungeonMode(getDungeonMode());
+      calcFireDiff(); updateForm(); calcGem(); syncToAnalysis();
     };
   </script>
 
-<div style="text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 14px;">
-  건의 및 문의 사항은 <a href="https://forms.gle/4CWjYyuYvA4GnbvU7" style="color: #4fc3f7; text-decoration: none;"><b>@Delta</b></a> 에게 편하게 말씀해주세요.
-</div>
+  <div style="text-align: center; margin-top: 40px; padding: 20px; color: #888; font-size: 14px;">
+    © <a href="https://open.kakao.com/o/sq3BDAJg" style="color: #888; text-decoration: none;"><b>Delta</b></a>
+  </div>
 
 </body>
 </html>
